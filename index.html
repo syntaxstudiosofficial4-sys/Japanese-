@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en" data-ed="phone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan × India — Phone Edition</title>
+<meta name="description" content="An interactive cultural exhibition comparing everyday life in Japan and India.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{var t=JSON.parse(localStorage.getItem('jxi.theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/*
+VOICE: a quiet, art-directed cultural exhibition — editorial, respectful, unhurried.
+IDEA: a Japanese exhibition catalogue / woodblock-print poster you walk through, with India given equal walls.
+PICTURE: a layered ukiyo-e poster: red sun, Fuji in mist, pagoda and torii, India Gate and a domed silhouette on one shared horizon.
+COLOUR and TYPE: washi #F5F0E8, crimson #B82E35, sumi #20201E, sakura #D8B6AC, stone #A69B87 (+ muted saffron as India's marker). Cormorant Garamond / Noto Serif JP / Noto Serif Devanagari / Manrope.
+LAYOUT: asymmetric editorial bands; every chapter has its own form (menu, rail map, seals, seasonal calendar, night city, dashboard, certificate).
+*/
+:root{
+  --washi:#F5F0E8;--red:#B82E35;--sumi:#20201E;--sakura:#D8B6AC;--stone:#A69B87;--saffron:#C9782B;
+  --bg:#F5F0E8;--bg2:#ECE4D6;--paper:#FBF8F2;--ink:#20201E;--ink2:#5B554B;--line:rgba(32,32,30,.16);--line2:rgba(32,32,30,.32);
+  --accent:#B82E35;--sky2:#EFDCD3;--fuji1:#3B3833;--fuji2:#7A7062;--sil:#20201E;
+  --serif:"Cormorant Garamond","Playfair Display",Georgia,serif;
+  --jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --dev:"Noto Serif Devanagari","Noto Sans Devanagari",serif;
+  --sans:Manrope,"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#161513;--bg2:#1E1C19;--paper:#1C1A17;--ink:#EFE8DC;--ink2:#B5AC9D;--line:rgba(239,232,220,.14);--line2:rgba(239,232,220,.3);
+  --accent:#D0444A;--sky2:#2A201E;--fuji1:#6A6357;--fuji2:#2C2A26;--sil:#0C0C0B;color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;transition:background .5s,color .5s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .13 0 0 0 0 .11 0 0 0 0 .08 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.1}
+main{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[lang=ja]{font-family:var(--jp)}
+[lang=hi]{font-family:var(--dev)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--red);color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--red);z-index:120}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;gap:20px;height:68px;padding:0 max(3vw,16px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s,background .5s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:30px;height:30px}
+.brand b{font:600 15px/1 var(--sans);letter-spacing:.22em}
+.brand small{display:block;font:400 10px/1 var(--jp);letter-spacing:.3em;color:var(--ink2);margin-top:5px}
+.nav>nav{margin:0 auto}.links{position:relative;display:flex;gap:2px;margin:0;list-style:none;padding:0}
+.links a{display:flex;flex-direction:column;align-items:center;padding:8px 11px;text-decoration:none;font:500 13px/1.1 var(--sans);letter-spacing:.04em;color:var(--ink2);transition:color .2s}
+.links a small{font:400 9.5px/1 var(--jp);letter-spacing:.14em;margin-top:5px;opacity:.75}
+.links a:hover,.links a.on{color:var(--ink)}
+.ind{position:absolute;bottom:-4px;height:2px;background:var(--red);transition:left .45s var(--ease),width .45s var(--ease);pointer-events:none}
+.ind::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--red)}
+.tools{display:flex;gap:2px;flex:none}
+.ib{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:50%;transition:background .2s}
+.ib:hover{background:var(--bg2)}
+.ib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ib .badge{position:absolute;top:6px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font:600 10px/16px var(--sans)}
+.ib .badge:empty{display:none}
+.burger{display:none}
+@media(max-width:1180px){.links{display:none}.burger{display:grid}.brand{margin-right:auto}}
+
+.edlink{display:none}
+@media(max-width:700px){.edlink{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:8px 12px;border:1px solid var(--red);color:var(--red);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}}
+@media(max-width:480px){.nav{gap:6px;padding:0 10px}.brand{gap:8px}.brand b{font-size:12px;letter-spacing:.12em}.brand small{font-size:9px}.ib{width:40px;height:40px}.tools .hide-sm{display:none}}
+
+/* shoji menu */
+.shoji{position:fixed;inset:0;z-index:150;overflow:hidden;visibility:hidden;transition:visibility 0s .7s}
+.shoji.open{visibility:visible;transition:none}
+.shoji .door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--paper);transition:transform .7s var(--ease);
+  background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:64px 84px;border:6px solid var(--sumi)}
+:root[data-theme=dark] .shoji .door{border-color:#3a3631}
+.shoji .l{left:0;transform:translateX(-102%)}.shoji .r{right:0;transform:translateX(102%)}
+.shoji.open .door{transform:none}
+.shoji .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 10vw 40px;opacity:0;transition:opacity .3s}
+.shoji.open .in{opacity:1;transition:opacity .5s .45s}
+.shoji .in a{display:flex;align-items:baseline;gap:16px;padding:10px 0;font:500 clamp(28px,7vw,44px)/1.15 var(--serif);text-decoration:none;border-bottom:1px solid var(--line)}
+.shoji .in a small{font:400 13px var(--jp);color:var(--red);letter-spacing:.2em}
+.shoji .x{position:absolute;top:12px;right:max(3vw,16px)}
+.shoji .mfil{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+/* common */
+.band{position:relative;padding:clamp(72px,10vw,150px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.label{font:600 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0}
+.label [lang]{letter-spacing:.2em;text-transform:none;font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,76px);line-height:1.02;letter-spacing:-.01em}
+h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+p{margin:0 0 1em}
+.sub{color:var(--ink2);max-width:58ch;font-size:17px}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:start;margin-bottom:clamp(40px,6vw,80px)}
+.sh h2{margin:14px 0 18px}
+.seal{display:grid;place-items:center;width:64px;height:64px;border:2.5px solid var(--red);color:var(--red);font:600 22px/1 var(--serif);transform:rotate(-4deg);filter:url(#rough);flex:none;position:relative}
+.seal::after{content:attr(data-k);position:absolute;bottom:-1px;right:-1px;font:500 10px/1 var(--jp);background:var(--red);color:var(--washi);padding:3px 3px}
+.vert{writing-mode:vertical-rl;font:400 15px/1 var(--jp);letter-spacing:.45em;color:var(--ink2);margin:0;padding-top:6px;border-right:1px solid var(--red);padding-right:10px}
+.brush{display:block;width:min(260px,60%);height:16px;margin-top:2px}
+.brush path{fill:var(--red)}
+.kanji{position:absolute;font:500 clamp(240px,34vw,520px)/1 var(--jp);color:var(--ink);opacity:.045;pointer-events:none;user-select:none;z-index:0}
+.kcap{font:500 12px var(--sans);color:var(--ink2);letter-spacing:.06em}
+.kcap span{font-family:var(--jp);color:var(--red);margin-right:6px}
+.flag{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.flag i{width:11px;height:11px;border-radius:50%;background:var(--red);flex:none}
+.flag.in i{background:var(--saffron)}
+.flag.both i{background:linear-gradient(90deg,var(--red) 50%,var(--saffron) 50%)}
+.flag small{font:400 12px var(--jp);letter-spacing:.15em;text-transform:none;color:var(--ink2)}
+.flag.in small{font-family:var(--dev)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:none;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--sumi);border-color:var(--sumi)}
+.btn:not(.red):hover{background:var(--ink);color:var(--bg)}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line2);background:none;font:500 13px var(--sans);letter-spacing:.06em;transition:all .25s}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.bm{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line2);background:none;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);flex:none}
+.bm svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7}
+.bm[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.bm[aria-pressed=true] svg{fill:var(--red)}
+.ph{position:relative;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle at 50% 100%,transparent 9px,var(--line2) 10px,transparent 11px,transparent 17px,var(--line2) 18px,transparent 19px);background-size:40px 20px}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.96) contrast(1.03)}
+.ph img.broken{visibility:hidden}
+.ph figcaption,.cap{font:500 12px/1.4 var(--sans);color:var(--ink2);letter-spacing:.04em;margin-top:10px}
+figure{margin:0}
+ul.dash{list-style:none;padding:0;margin:0}
+ul.dash li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--line)}
+ul.dash li::before{content:"";position:absolute;left:0;top:26px;width:14px;height:1px;background:var(--red)}
+.in-c ul.dash li::before{background:var(--saffron)}
+.note{display:flex;gap:14px;align-items:flex-start;font:italic 400 20px/1.4 var(--serif);color:var(--ink);border-left:2px solid var(--red);padding:4px 0 4px 18px;max-width:70ch}
+
+/* filter dimming */
+body[data-f=jp] [data-c=in],body[data-f=in] [data-c=jp],body[data-f=both] [data-c=jp],body[data-f=both] [data-c=in]{opacity:.14;filter:grayscale(1);transition:opacity .5s,filter .5s}
+[data-c]{transition:opacity .5s,filter .5s}
+.vf{position:fixed;left:max(2vw,12px);bottom:16px;z-index:90;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--line2)}
+.vf span{font:400 11px var(--jp);padding:0 8px 0 6px;color:var(--ink2);letter-spacing:.2em}
+.vf button{min-height:36px;padding:0 11px;border:0;background:none;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.vf button[aria-pressed=true]{background:var(--red);color:#fff}
+#top{position:fixed;right:max(2vw,12px);bottom:16px;z-index:90;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--paper);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .35s}
+#top.on{opacity:1;transform:none;pointer-events:auto}
+#top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(max-width:600px){.vf span{display:none}.vf button{padding:0 8px;font-size:10px}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rvi{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+.js .rvi.in{clip-path:inset(0 0 0 0)}
+.js .brush path{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s .3s var(--ease)}
+.js .in .brush path,.js .brush.in path{clip-path:inset(0 0 0 0)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding:0}
+.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.hero-art .px{will-change:transform}
+.sky1{stop-color:var(--bg)}.sky2{stop-color:var(--sky2)}
+.f1{stop-color:var(--fuji1)}.f2{stop-color:var(--fuji2)}
+.sil{fill:var(--sil)}.lake{fill:var(--bg2)}.mist{fill:var(--bg)}.snow{fill:#F5F0E8}
+.sun{transform-origin:1080px 360px;transform-box:view-box}
+.js .sun{transform:scale(.6);opacity:0;transition:transform 2.2s var(--ease),opacity 1.6s}
+.js .loaded .sun{transform:none;opacity:1}
+.drift{animation:drift 26s ease-in-out infinite alternate}
+.drift2{animation:drift 34s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translateX(70px)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 80%,transparent) 28%,transparent 56%)}
+.hero-copy{position:relative;z-index:3;padding:120px max(5vw,18px) clamp(56px,9vh,110px) calc(max(5vw,18px) + 56px);max-width:min(760px,60vw)}
+.hero-copy .label{margin-bottom:22px}
+.hero h1{font:500 clamp(42px,8.4vw,136px)/.9 var(--serif);letter-spacing:.02em}
+.hero h1 .x{color:var(--red);font-style:italic;font-weight:400;margin:0 .06em}
+.hero h1 .t2{display:block;font:italic 400 clamp(28px,3.4vw,50px)/1.08 var(--serif);letter-spacing:0;margin-top:18px}
+.hero .jp{font:500 clamp(17px,1.6vw,22px)/1.5 var(--jp);letter-spacing:.2em;margin:26px 0 2px}
+.hero .en{font:italic 400 18px var(--serif);color:var(--ink2);margin:0 0 18px}
+.hero .lead{max-width:44ch;color:var(--ink2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-vert{position:absolute;left:max(5vw,18px);top:120px;z-index:3;writing-mode:vertical-rl;font:400 14px/1 var(--jp);letter-spacing:.55em;color:var(--ink);margin:0;display:flex;align-items:center;gap:16px}
+.hero-vert::after{content:"";width:1px;height:90px;background:var(--red)}
+.scrollcue{position:absolute;right:max(5vw,18px);bottom:28px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font:600 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--ink2)}
+.scrollcue i{display:block;width:1px;height:54px;background:var(--line2);position:relative;overflow:hidden}
+.scrollcue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--red);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+.petals{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-30px;width:12px;height:9px;background:#E7C8BF;border-radius:12px 0 12px 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-220px,110vh) rotate(540deg)}}
+@media(max-width:820px){
+  .hero::before{display:none}
+  .hero{display:block;min-height:0}
+  .hero-art-wrap{position:relative;height:62svh;min-height:360px}
+  .hero-art{position:absolute}
+  .hero-copy{max-width:none;padding:28px max(5vw,18px) 64px}
+  .hero-vert{display:none}
+  .scrollcue{display:none}
+}
+
+@media(max-width:700px){.sh{grid-template-columns:1fr;gap:16px}.sh>div:last-child{flex-direction:row!important;justify-content:space-between;align-items:center!important}.sh .vert{writing-mode:horizontal-tb;border-right:0;border-bottom:1px solid var(--red);padding:0 0 6px;letter-spacing:.3em}.seal{width:54px;height:54px;font-size:19px}}
+/* 01 everyday */
+#everyday .kanji{right:-4vw;top:40px}
+.ev{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);position:relative;z-index:1}
+.ev .big{grid-column:1/8;font:400 clamp(30px,3.6vw,52px)/1.12 var(--serif);margin:0 0 20px}
+.ev .big em{color:var(--red)}
+.ev .p1{grid-column:8/13;grid-row:1/3;aspect-ratio:4/3;align-self:start;margin-top:30px}
+.ev .colj{grid-column:1/6}
+.ev .p2{grid-column:6/9;aspect-ratio:3/4;margin-top:90px}
+.ev .coli{grid-column:9/13;margin-top:40px}
+.ev h3{margin:16px 0 8px}
+.shared{margin-top:clamp(60px,8vw,110px);border-top:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding-top:28px}
+.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--line)}
+.sv button{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px;border:0;border-right:1px solid var(--line);background:none;text-align:left;min-height:160px;transition:background .3s}
+.sv button:hover,.sv button[aria-expanded=true]{background:var(--bg2)}
+.sv .k{width:54px;height:54px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:600 22px/1 var(--jp);filter:url(#rough)}
+.sv button[aria-expanded=true] .k{background:var(--red);color:var(--washi)}
+.sv b{font:500 22px/1.1 var(--serif)}
+.svd{grid-column:2;min-height:3.5em;font:italic 400 20px/1.45 var(--serif);color:var(--ink2)}
+@media(max-width:860px){.ev>*{grid-column:1/-1!important;grid-row:auto!important;margin-top:0!important}.ev .p2{aspect-ratio:4/3}.shared{grid-template-columns:1fr}.sv{grid-template-columns:repeat(2,minmax(0,1fr))}.svd{grid-column:1}}
+
+/* 02 home */
+#home-life{background:var(--bg2)}
+.homeg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cmp{position:relative;aspect-ratio:5/4;border:10px solid var(--sumi);background:var(--sumi);overflow:hidden;touch-action:pan-y;user-select:none}
+:root[data-theme=dark] .cmp{border-color:#2e2b27}
+.cmp .pane{position:absolute;inset:0}
+.cmp .pane img{width:100%;height:100%;object-fit:cover}
+.cmp .pi{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .pj{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .rail{position:absolute;top:0;bottom:0;left:var(--x,50%);width:22px;margin-left:-11px;background:var(--paper);border-inline:3px solid var(--sumi);z-index:3;
+  background-image:linear-gradient(var(--sumi) 2px,transparent 2px);background-size:100% 38px;pointer-events:none}
+.cmp .rail::after{content:"⇆";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:16px var(--sans)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.cmp .tag{position:absolute;top:14px;z-index:2;background:var(--paper);padding:8px 12px}
+.cmp .tj{left:14px}.cmp .ti{right:14px}
+.hs{position:absolute;z-index:5;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:600 13px var(--sans);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(184,46,53,.25);transition:transform .25s}
+.hs.in{background:var(--saffron);box-shadow:0 0 0 6px rgba(201,120,43,.28)}
+.hs:hover,.hs[aria-pressed=true]{transform:scale(1.15)}
+.hs[aria-pressed=true]{background:var(--sumi)}
+.hsp{min-height:150px;margin-top:22px;padding:20px 22px;background:var(--paper);border-left:3px solid var(--red)}
+.hsp.in{border-left-color:var(--saffron)}
+.hsp h3{font-size:24px;margin:8px 0}
+.hsp p{margin:0;color:var(--ink2)}
+.contrast li{font-size:16.5px}
+@media(max-width:900px){.homeg{grid-template-columns:1fr}}
+.howto{font:500 13px var(--sans);color:var(--ink2);margin-top:12px}
+
+/* 03 food */
+#food{overflow:hidden}
+#food .kanji{left:-3vw;top:10px}
+.menu-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);position:relative;z-index:1}
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.menu{border:1px solid var(--ink);padding:clamp(18px,3vw,36px);background:var(--paper);position:relative}
+.menu::before{content:"";position:absolute;inset:6px;border:1px solid var(--line2);pointer-events:none}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:22px}
+.mcol h3{display:flex;flex-direction:column;gap:6px;text-align:center;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--ink);font-size:26px}
+.mcol h3 small{font:400 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.mi{display:flex;align-items:baseline;gap:8px;width:100%;padding:11px 4px;border:0;background:none;text-align:left;transition:color .2s,padding .3s}
+.mi .n{font:500 19px/1.2 var(--serif)}
+.mi .lead{flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-4px)}
+.mi .o{font-size:15px;color:var(--ink2)}
+.mi[aria-pressed=true],.mi:hover{color:var(--red);padding-left:10px}
+.mi[aria-pressed=true] .o{color:var(--red)}
+.mcol[hidden]{display:none}
+.fpanel{position:sticky;top:96px;align-self:start}
+.fpanel .ph{aspect-ratio:1/1}
+.fpanel .ph.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:none}
+.fpanel h3{margin:18px 0 6px;font-size:34px}
+.fpanel .o{font:400 18px var(--jp);color:var(--red)}
+.fpanel .o.dev{font-family:var(--dev)}
+.fpanel .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.vegnote{margin-top:28px}
+@media(max-width:900px){.menu-wrap{grid-template-columns:1fr}.fpanel{position:static}.fpanel .ph{aspect-ratio:16/10}}
+
+/* 04 edu */
+#work{background:var(--paper)}
+.toggle{display:inline-flex;border:1px solid var(--ink);margin-bottom:36px}
+.toggle button{min-height:48px;padding:0 22px;border:0;background:none;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.toggle button small{font:400 12px var(--jp);letter-spacing:.1em;margin-left:8px;text-transform:none}
+.toggle button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.mag{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,.8fr);gap:clamp(18px,3vw,40px)}
+.mag .div{background:var(--ink)}
+.mag .ph{aspect-ratio:16/10;margin:18px 0}
+.mag h3{font-size:clamp(26px,2.6vw,36px)}
+.mag .mside{font:italic 400 22px/1.4 var(--serif)}
+.mag .mside .vert{float:right;margin-left:14px;font-size:14px}
+.swap{transition:opacity .35s,transform .45s var(--ease)}
+.swap.out{opacity:0;transform:translateX(-16px)}
+@media(max-width:900px){.mag{grid-template-columns:1fr}.mag .div{height:1px}}
+
+/* 05 transport */
+.rmap{border:1px solid var(--line2);padding:clamp(18px,3vw,36px);background:var(--paper)}
+.line{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px;padding:18px 0}
+.line+.line{border-top:1px solid var(--line)}
+.stops{position:relative;display:flex;justify-content:space-between;gap:6px}
+.stops::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:6px;background:var(--red);border-radius:3px}
+.in-line .stops::before{background:var(--saffron)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;min-width:44px;text-align:center}
+.st i{width:34px;height:34px;border-radius:50%;background:var(--paper);border:5px solid var(--sumi);transition:transform .3s,background .3s;display:block}
+:root[data-theme=dark] .st i{border-color:var(--ink)}
+.st span{font:600 12px/1.25 var(--sans);letter-spacing:.04em;max-width:11ch}
+.st small{font:400 11px var(--jp);color:var(--ink2)}
+.in-line .st small{font-family:var(--dev)}
+.st:hover i{transform:scale(1.12)}
+.st[aria-pressed=true] i{background:var(--red);border-color:var(--red);transform:scale(1.2)}
+.in-line .st[aria-pressed=true] i{background:var(--saffron);border-color:var(--saffron)}
+.tpanel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:36px;align-items:center}
+.veh{aspect-ratio:320/150;background:var(--bg2);position:relative;overflow:hidden}
+.veh svg{position:absolute;inset:0;width:100%;height:100%}
+.veh .v{animation:glide 4.5s ease-in-out infinite alternate}
+.veh .trk{stroke:var(--ink);stroke-width:3;stroke-dasharray:4 14;animation:trk .6s linear infinite}
+@keyframes glide{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes trk{to{stroke-dashoffset:-18}}
+.tpics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tpics .ph{aspect-ratio:16/10}
+.tpanel h3{font-size:34px;margin:12px 0 8px}
+@media(max-width:760px){
+  .line{grid-template-columns:1fr}
+  .stops{flex-direction:column;gap:14px;padding-left:2px}
+  .stops::before{left:14px;right:auto;top:10px;bottom:10px;width:6px;height:auto}
+  .st{flex-direction:row;gap:14px;text-align:left}.st span{max-width:none}
+  .tpanel{grid-template-columns:1fr}
+}
+
+/* 06 etiquette */
+#etiquette{background:var(--bg2)}
+.etq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:18px}
+.ec{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px;border:0;background:var(--paper);text-align:left;min-height:200px;transition:background .3s}
+.ec .stamp{width:58px;height:58px;border-radius:6px;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:600 24px/1 var(--jp);transform:rotate(-5deg);filter:url(#rough)}
+.ec .stamp.dv{font:600 15px/1.1 var(--dev);border-color:var(--saffron);color:var(--saffron);border-radius:50%;text-align:center;padding:4px}
+.ec b{font:500 22px/1.15 var(--serif)}
+.ec .more{color:var(--ink2);font-size:15px;display:none}
+.ec[aria-expanded=true] .more{display:block}
+.ec[aria-expanded=true]{background:var(--bg)}
+.ec .plus{position:absolute;top:18px;right:18px;font:300 22px var(--sans);color:var(--ink2);transition:transform .3s}
+.ec[aria-expanded=true] .plus{transform:rotate(45deg)}
+.scn{margin-top:clamp(56px,7vw,96px);border:1px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr)}
+.scn .side{padding:clamp(20px,3vw,40px);border-right:1px solid var(--ink);background:var(--sumi);color:var(--washi)}
+.scn .side h3{font-size:clamp(30px,3vw,42px)}
+.scn .side .label{color:var(--sakura)}
+.scn .main{padding:clamp(20px,3vw,40px)}
+.scn .q{font:500 clamp(22px,2.2vw,28px)/1.3 var(--serif);margin:10px 0 20px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 16px;margin-bottom:8px;border:1px solid var(--line2);background:none;text-align:left;font-size:15.5px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--ink)}
+.opt .l{font:600 13px var(--serif);width:26px;height:26px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none}
+.opt.good{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}
+.opt.meh{opacity:.7}
+.fb{margin-top:14px;padding:16px 18px;border-left:3px solid var(--red);background:var(--bg2);display:flex;gap:16px;align-items:flex-start}
+.fb .st2{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:600 13px/1.1 var(--jp);text-align:center;transform:rotate(-8deg);filter:url(#rough)}
+.scnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+@media(max-width:860px){.etq,.scn{grid-template-columns:1fr}.scn .side{border-right:0;border-bottom:1px solid var(--ink)}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+
+/* 07 festivals */
+#festivals{transition:background-color 1.2s;background:var(--season,var(--bg))}
+#festivals .kanji{right:-2vw;top:0}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px;position:relative;z-index:1}
+.gal{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(5vw,18px) 24px;margin:0 calc(-1*max(5vw,18px));scrollbar-width:thin;position:relative;z-index:1}
+.gal:focus-visible{outline-offset:-3px}
+.fc{flex:0 0 clamp(250px,28vw,340px);scroll-snap-align:start;border:0;background:none;padding:0;text-align:left}
+.fc .art{aspect-ratio:3/4;position:relative;overflow:hidden;border:1px solid var(--line2);background:var(--paper)}
+.fc .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.fc:hover .art svg{transform:scale(1.05)}
+.fc .mon{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;border-top:1px solid var(--ink);padding-top:10px}
+.fc .mon b{font:500 26px/1.1 var(--serif)}
+.fc .mon span{font:400 14px var(--jp);color:var(--red)}
+.fc .mon span.dv{font-family:var(--dev);color:var(--saffron)}
+.fc .when{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
+.gnav{display:flex;gap:8px}
+.gnav button{width:48px;height:48px;border:1px solid var(--ink);background:none;display:grid;place-items:center}
+.gnav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.seasons{display:flex;gap:0;margin:6px 0 0;border-top:1px solid var(--line2);position:relative;z-index:1}
+.seasons span{flex:1;padding-top:10px;font:400 13px var(--jp);color:var(--ink2);letter-spacing:.2em;border-top:2px solid transparent;margin-top:-1px;transition:all .5s}
+.seasons span.on{border-top-color:var(--red);color:var(--ink)}
+.leis{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;position:relative;z-index:1}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-top:1px solid var(--ink)}
+.lgrid div{padding:16px 10px 16px 0;border-bottom:1px solid var(--line)}
+.lgrid b{display:block;font:500 21px var(--serif)}
+.lgrid small{font:400 12px var(--jp);color:var(--ink2)}
+@media(max-width:800px){.leis{grid-template-columns:1fr}}
+
+/* 08 modern (night) */
+#modern{background:#1A1A19;color:#EDE6DA;overflow:hidden}
+#modern .label,#modern .sub,#modern .vert{color:#B5AC9D}
+#modern .seal{border-color:#D0444A;color:#D0444A}
+#modern .seal::after{background:#D0444A}
+.city{position:absolute;left:0;right:0;bottom:0;height:46%;opacity:.5;pointer-events:none}
+.mtog{display:inline-flex;border:1px solid #EDE6DA;margin-bottom:34px}
+.mtog button{min-height:48px;padding:0 20px;border:0;background:none;color:#EDE6DA;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.mtog button small{font:400 12px var(--jp);margin-left:8px;letter-spacing:.1em}
+.mtog button[aria-selected=true]{background:#D0444A}
+.mod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);position:relative;z-index:1}
+.mod .flag small{color:#B5AC9D}
+.mcards{display:grid;gap:1px;background:rgba(237,230,218,.18);border:1px solid rgba(237,230,218,.18);margin-top:16px}
+.mc{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:18px;border:0;background:#1F1F1D;text-align:left;color:#EDE6DA;transition:background .3s}
+.mc:hover,.mc[aria-expanded=true]{background:#2A2926}
+.mc .g{font:500 15px/1.1 var(--jp);color:#D0444A;text-align:center}
+.mc .g.dv{font-family:var(--dev);color:#E3964A}
+.mc b{font:500 22px/1.2 var(--serif)}
+.mc .d{grid-column:2/4;display:none;color:#B5AC9D;font-size:15px;margin:0}
+.mc[aria-expanded=true] .d{display:block}
+.mc .ar{color:#B5AC9D;transition:transform .3s}
+.mc[aria-expanded=true] .ar{transform:rotate(90deg)}
+.mod .note{color:#EDE6DA;border-color:#D0444A;grid-column:1/-1;margin-top:20px}
+@media(max-width:820px){.mod{grid-template-columns:1fr}}
+
+/* 09 compare */
+.dtabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--ink);margin-bottom:0}
+.dtabs button{position:relative;min-height:56px;padding:8px 16px 10px;border:0;background:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.dtabs button small{font:400 11px var(--jp);letter-spacing:.1em;text-transform:none}
+.dtabs button[aria-selected=true]{color:var(--ink)}
+.dtabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red)}
+.dash3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-top:0}
+.dash3>div{padding:clamp(18px,3vw,36px)}
+.dash3 .dj{border-right:1px solid var(--line2)}
+.dash3 .ds{grid-column:1/-1;border-top:1px solid var(--line2);background:var(--bg2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.dash3 .ds .k{width:64px;height:64px;border-radius:50%;background:var(--red);color:var(--washi);display:grid;place-items:center;font:500 18px var(--jp);filter:url(#rough)}
+.dash3 .ds p{margin:0;font:italic 400 21px/1.45 var(--serif)}
+.dash3 ul.dash{margin-top:14px}
+.dpanel{transition:opacity .35s,clip-path .6s var(--ease);clip-path:inset(0 0 0 0)}
+.dpanel.out{opacity:0;clip-path:inset(0 0 0 100%)}
+.dtools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:28px}
+details.tbl{margin-top:22px;border-top:1px solid var(--ink)}
+details.tbl summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:60px;font:500 24px var(--serif)}
+details.tbl summary::-webkit-details-marker{display:none}
+details.tbl summary::after{content:"+";font:300 28px var(--sans);transition:transform .3s}
+details.tbl[open] summary::after{transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+td:first-child{font:500 19px var(--serif);white-space:nowrap}
+@media(max-width:700px){.dash3{grid-template-columns:1fr}.dash3 .dj{border-right:0;border-bottom:1px solid var(--line2)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font:600 10px/2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}}
+
+/* quiz */
+#quiz{background:var(--bg2)}
+.qz{max-width:880px;margin:0 auto;background:var(--paper);border:1px solid var(--line2);padding:clamp(22px,4vw,52px);position:relative}
+.qz::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.qbar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0 30px}
+.qbar i{height:5px;background:var(--line);transition:background .4s}
+.qbar i.done{background:var(--red)}
+.qbar i.cur{background:var(--ink)}
+.qn{display:flex;gap:26px;align-items:baseline}
+.qn .num{padding-right:.18em;font:500 clamp(54px,7vw,86px)/.9 var(--serif);color:var(--red)}
+.qn h3{font-size:clamp(23px,2.5vw,32px);line-height:1.25}
+.qopts{margin-top:26px}
+.qopts .opt.right{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.qopts .opt.wrong{border-color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--ink2)}
+.qopts .opt:disabled{cursor:default}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.cert{text-align:center;padding:10px 0}
+.cert .frame{border:2px solid var(--red);outline:1px solid var(--red);outline-offset:6px;padding:clamp(24px,4vw,48px);margin:8px;position:relative}
+.cert h3{font:500 clamp(30px,4vw,46px)/1.1 var(--serif);margin:10px 0}
+.cert .score{font:500 clamp(70px,10vw,120px)/1 var(--serif);color:var(--red)}
+.cert .hanko{position:absolute;right:clamp(14px,4vw,40px);bottom:clamp(14px,4vw,40px);width:84px;height:84px;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font:700 20px/1.05 var(--jp);transform:rotate(-10deg);filter:url(#rough)}
+.cert .vertc{position:absolute;left:clamp(12px,3vw,30px);top:clamp(20px,4vw,44px);writing-mode:vertical-rl;font:500 18px var(--jp);letter-spacing:.5em;color:var(--red)}
+@media(max-width:520px){.cert .hanko{position:static;margin:18px auto 0}.cert .vertc{position:static;writing-mode:horizontal-tb;letter-spacing:.3em}}
+
+/* closing */
+.close{position:relative;overflow:hidden;min-height:max(92svh,900px);display:flex;flex-direction:column;padding:0}
+.close svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%}
+.close .wrap{z-index:2;padding:110px max(5vw,18px) 40px;text-align:center}
+@media(max-width:700px){.close{min-height:0}.close svg.land{position:relative;height:300px;order:2}}
+.close h2{font-size:clamp(44px,7vw,104px)}
+.close p.sub{margin:22px auto 30px;font-size:18px}
+.close .cta{justify-content:center}
+.close .kanji{left:50%;top:22%;transform:translate(-50%,-30%);opacity:.05;z-index:1}
+footer{border-top:1px solid var(--line2);padding:48px max(5vw,18px) 96px;background:var(--bg)}
+.fgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:32px}
+.fgrid nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.fgrid nav a{text-decoration:none;font:500 14px var(--sans);min-height:32px;display:inline-flex;align-items:center}
+.fgrid nav a:hover{color:var(--red)}
+.fine{font-size:13px;color:var(--ink2);margin-top:16px}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.modal.open{visibility:visible;opacity:1;transition:opacity .35s}
+.modal .scrim{position:absolute;inset:0;background:rgba(20,19,17,.62)}
+.modal .box{position:relative;width:min(860px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--paper);border-top:4px solid var(--red);padding:clamp(22px,4vw,44px);transform:translateY(24px) scale(.98);transition:transform .45s var(--ease)}
+.modal.open .box{transform:none}
+.modal .x{position:absolute;top:10px;right:10px;z-index:3;background:var(--paper)}
+.fmod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.fmod .art{aspect-ratio:3/4;border:1px solid var(--line2);position:relative;overflow:hidden}
+.fmod .art svg,.fmod .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fmod h3{font-size:clamp(32px,4vw,46px);margin:10px 0}
+@media(max-width:640px){.fmod{grid-template-columns:1fr}.fmod .art{aspect-ratio:16/11}}
+.sin{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sin svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+.sin input{flex:1;border:0;background:none;font:400 clamp(20px,3vw,28px) var(--serif);color:var(--ink);padding:8px 0;outline:none}
+.res{list-style:none;padding:0;margin:16px 0 0}
+.res li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.res button.go{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 4px;border:0;background:none;text-align:left;min-height:56px}
+.res button.go:hover b{color:var(--red)}
+.res b{font:500 20px/1.2 var(--serif)}
+.res small{font-size:13px;color:var(--ink2)}
+.res mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit}
+.empty{color:var(--ink2);font:italic 400 19px var(--serif);padding:20px 0}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flash{animation:flash 1.8s var(--ease)}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px var(--red)}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:76px;z-index:170;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--sumi);color:var(--washi);padding:12px 16px;display:flex;align-items:center;gap:14px;font-size:14px;transition:all .35s;max-width:calc(100vw - 24px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:1px solid rgba(245,240,232,.4);background:none;color:var(--washi);min-height:36px;padding:0 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+
+/* presentation mode */
+.hud{position:fixed;left:50%;bottom:16px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:130;display:flex;align-items:center;gap:6px;background:var(--sumi);color:var(--washi);padding:6px;transition:transform .4s var(--ease)}
+body.present .hud{transform:translate(-50%,0);visibility:visible}
+.hud .ib:hover{background:#333}
+.hud span{font:600 12px var(--sans);letter-spacing:.12em;padding:0 10px;min-width:180px;text-align:center}
+body.present .vf,body.present #top{display:none}
+body.present .sec,body.present .hero,body.present .close{min-height:100svh}
+
+/* summary sheet */
+.sumsheet h3{font-size:34px;margin-bottom:6px}
+.sumsheet table{margin-top:16px}
+.sumbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv,.js .rvi,.js .sun,.js .brush path{opacity:1!important;transform:none!important;clip-path:none!important}
+  .petals{display:none}
+}
+@media print{
+  body::after,.nav,.vf,#top,.hud,.toast,.petals,.shoji,.scrollcue,.bm,.gnav{display:none!important}
+  .js .rv,.js .rvi{opacity:1!important;transform:none!important;clip-path:none!important}
+  body{background:#fff;color:#000}
+  body.printsum>*:not(#sumModal){display:none!important}
+  body.printsum #sumModal{position:static;visibility:visible;opacity:1;display:block}
+  body.printsum #sumModal .scrim,body.printsum #sumModal .x,body.printsum .sumbtns{display:none!important}
+  body.printsum #sumModal .box{max-height:none;overflow:visible;transform:none;border:0;padding:0}
+}
+
+/* mobile rules applied unconditionally in the phone edition */
+.homeg{grid-template-columns:1fr}
+.menu-wrap{grid-template-columns:1fr}.fpanel{position:static}.fpanel .ph{aspect-ratio:16/10}
+.mag{grid-template-columns:1fr}.mag .div{height:1px}
+.ev>*{grid-column:1/-1!important;grid-row:auto!important;margin-top:0!important}.ev .p2{aspect-ratio:4/3}.shared{grid-template-columns:1fr}.sv{grid-template-columns:repeat(2,minmax(0,1fr))}.svd{grid-column:1}
+.etq,.scn{grid-template-columns:1fr}.scn .side{border-right:0;border-bottom:1px solid var(--ink)}
+
+  .hero::before{display:none}
+  .hero{display:block;min-height:0}
+  .hero-art-wrap{position:relative;height:62svh;min-height:360px}
+  .hero-art{position:absolute}
+  .hero-copy{max-width:none;padding:28px max(5vw,18px) 64px}
+  .hero-vert{display:none}
+  .scrollcue{display:none}
+
+.mod{grid-template-columns:1fr}
+.leis{grid-template-columns:1fr}
+
+  .line{grid-template-columns:1fr}
+  .stops{flex-direction:column;gap:14px;padding-left:2px}
+  .stops::before{left:14px;right:auto;top:10px;bottom:10px;width:6px;height:auto}
+  .st{flex-direction:row;gap:14px;text-align:left}.st span{max-width:none}
+  .tpanel{grid-template-columns:1fr}
+
+.edlink{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:8px 12px;border:1px solid var(--red);color:var(--red);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.sh{grid-template-columns:1fr;gap:16px}.sh>div:last-child{flex-direction:row!important;justify-content:space-between;align-items:center!important}.sh .vert{writing-mode:horizontal-tb;border-right:0;border-bottom:1px solid var(--red);padding:0 0 6px;letter-spacing:.3em}.seal{width:54px;height:54px;font-size:19px}
+.dash3{grid-template-columns:1fr}.dash3 .dj{border-right:0;border-bottom:1px solid var(--line2)}
+.close{min-height:0}.close svg.land{position:relative;height:300px;order:2}
+.fgrid{grid-template-columns:1fr}
+.fmod{grid-template-columns:1fr}.fmod .art{aspect-ratio:16/11}
+.vf span{display:none}.vf button{padding:0 8px;font-size:10px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font:600 10px/2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.cert .hanko{position:static;margin:18px auto 0}.cert .vertc{position:static;writing-mode:horizontal-tb;letter-spacing:.3em}
+.nav{gap:6px;padding:0 10px}.brand{gap:8px}.brand b{font-size:12px;letter-spacing:.12em}.brand small{font-size:9px}.ib{width:40px;height:40px}.tools .hide-sm{display:none}
+.cards{grid-template-columns:1fr}
+/* ===== PHONE EDITION ===== */
+html{background:var(--bg)}
+@media(min-width:520px){html{background:#D9D1C4}html[data-theme=dark]{background:#0B0A09}}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:70px;font-size:16px}
+.nav,#prog{left:max(0px,calc(50% - 240px));right:auto;width:min(100%,480px)}
+.nav{height:60px;padding:0 10px 0 14px;gap:6px}
+html{scroll-padding-top:64px}
+.links,.burger,.vf,#top,.hide-sm,.hero-vert,.scrollcue,.shoji,.fpanel,.edlink{display:none!important}
+.brand b{font-size:12px;letter-spacing:.14em}
+.brand small{font:500 10px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:42px;height:42px}
+.band{padding:64px 18px 72px}
+h2{font-size:clamp(34px,9.4vw,44px)}
+.sub{font-size:16px}
+.kanji{font-size:300px}
+.sh{grid-template-columns:1fr;gap:14px;margin-bottom:34px}
+.sh>div:last-child{flex-direction:row!important;justify-content:space-between;align-items:center!important}
+.sh .vert{writing-mode:horizontal-tb;border-right:0;border-bottom:1px solid var(--red);padding:0 0 6px;letter-spacing:.3em}
+.seal{width:50px;height:50px;font-size:18px}
+
+/* hero */
+.hero{display:block;min-height:0}
+.hero-art-wrap{position:relative;height:min(64svh,620px);min-height:400px}
+.hero-art{position:absolute}
+.hero::before{display:none}
+.hero-copy{max-width:none;padding:26px 18px 54px}
+.hero h1{font-size:clamp(42px,12.4vw,58px)}
+.hero h1 .t2{font-size:30px;margin-top:12px}
+.hero .jp{font-size:16px;letter-spacing:.14em}
+.cta .btn{flex:1 1 auto;justify-content:center}
+
+/* tab bar */
+.tabbar{position:fixed;bottom:0;left:max(0px,calc(50% - 240px));width:min(100%,480px);z-index:110;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;text-decoration:none;font:600 10px/1 var(--sans);letter-spacing:.06em;color:var(--ink2)}
+.tabbar a span{font:500 19px/1 var(--jp);transition:color .3s,transform .3s}
+.tabbar a.on{color:var(--ink)}
+.tabbar a.on span{color:var(--red);transform:translateY(-1px)}
+.tabbar a.on::before{content:"";position:absolute;top:-1px;left:28%;right:28%;height:2px;background:var(--red)}
+
+/* swipe pairs */
+.mag,.etq,.mod{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:2px 18px 10px;scrollbar-width:none;grid-template-columns:none}
+.mag::-webkit-scrollbar,.etq::-webkit-scrollbar,.mod::-webkit-scrollbar{display:none}
+.mag>div,.etq>div,.mod>div,.mod>.note{flex:0 0 86%;scroll-snap-align:start}
+.mag .div{display:none}
+.mag>div{background:var(--paper);border:1px solid var(--line2);padding:16px}
+#work .mag>div{background:var(--bg)}
+.mag .mside .vert{display:none}
+.mod>.note{margin-top:16px;align-self:start}
+.cards{grid-template-columns:1fr 1fr}
+.ec{padding:16px;min-height:170px}
+.ec b{font-size:19px}
+.swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.swipe .dots{display:flex;gap:6px}
+.swipe .dots i{width:18px;height:3px;background:var(--line2);transition:background .3s,width .3s}
+.swipe .dots i.on{background:var(--red);width:30px}
+#modern .swipe{color:#B5AC9D}
+.toggle,.mtog{display:flex;width:100%}
+.toggle button,.mtog button{flex:1}
+
+/* home / food / transport */
+.homeg{grid-template-columns:1fr}
+.cmp{aspect-ratio:4/5;border-width:6px}
+.menu-wrap{grid-template-columns:1fr}
+.ftabs{position:sticky;top:60px;z-index:5;background:var(--bg);margin:0 -18px 18px;padding:10px 18px;flex-wrap:nowrap;overflow-x:auto}
+.ftabs .chip{flex:none}
+.mi::after{content:"›";color:var(--ink2);margin-left:4px}
+.mcols{grid-template-columns:1fr}
+.line{grid-template-columns:1fr}
+.stops{flex-direction:column;gap:12px;padding-left:2px}
+.stops::before{left:14px;right:auto;top:10px;bottom:10px;width:6px;height:auto}
+.st{flex-direction:row;gap:14px;text-align:left}.st span{max-width:none}
+.tpanel{grid-template-columns:1fr}
+
+/* festivals, dashboard */
+.fc{flex:0 0 74%}
+.dtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.dtabs button{flex:none}
+.dash3{grid-template-columns:1fr 1fr}
+.dash3>div{padding:14px}
+.dash3 .dj{border-right:1px solid var(--line2);border-bottom:0}
+.dash3 ul.dash li{font-size:14px;padding:10px 0 10px 20px}
+.dash3 ul.dash li::before{top:21px;width:10px}
+.dash3 .ds{grid-template-columns:1fr}
+.dash3 .ds .k{width:50px;height:50px;font-size:15px}
+.dash3 .ds p{font-size:18px}
+.dtools{flex-direction:column;align-items:stretch}
+.qz{padding:20px 16px}
+.qn{gap:14px}.qn .num{font-size:48px}
+.qn h3{font-size:22px}
+.opt{font-size:15px;padding:13px 12px}
+.close .wrap{padding:80px 18px 30px}
+.close h2{font-size:clamp(40px,11vw,52px)}
+footer{padding:40px 18px 100px}
+.fgrid{grid-template-columns:1fr}
+
+/* sheets */
+.modal{place-items:end center;padding:0}
+.modal .box{width:min(100%,480px);max-height:88svh;border-top:0;border-radius:16px 16px 0 0;padding:30px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s var(--ease)}
+.modal .box::before{content:"";position:absolute;top:9px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--line2)}
+.modal.open .box{transform:none}
+.modal .box.drag{transition:none}
+.fmod{grid-template-columns:1fr}.fmod .art{aspect-ratio:16/11}
+.sheetpanel .ph{aspect-ratio:4/3;margin:0 -18px}
+.sheetpanel .ph.two{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.sheetpanel h3{font-size:32px;margin:14px 0 4px}
+.sheetpanel .o{font:400 18px var(--jp);color:var(--red)}
+.sheetpanel .o.dev{font-family:var(--dev)}
+.sheetpanel .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.mset h4{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);margin:22px 0 10px}
+.mset .chips{display:flex;flex-wrap:wrap;gap:8px}
+.mset .chip{flex:1 1 auto}
+.mset .btn{width:100%;justify-content:center;margin-top:8px}
+.hud{bottom:76px}
+.hud span{min-width:0;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{bottom:80px}
+body.present .tabbar{opacity:.35}
+.mag,.etq,.mod{scroll-padding-inline:18px}
+.seasons{display:none}
+.fhead{justify-content:flex-end}
+
+</style>
+</head>
+<body data-f="all">
+<a class="skip" href="#everyday">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6"/></filter>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-pres" viewBox="0 0 24 24"><path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></symbol>
+</svg>
+
+<div id="prog" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Japan × India — home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/><circle cx="16" cy="16" r="10" fill="#B82E35"/><path d="M3 22c4-2 8-2 13 0s9 2 13 0" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    <span><b>JAPAN × INDIA</b><small lang="ja">日本 × インド</small></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="links" id="links">
+      <li><a href="#home" data-g="home">Home<small lang="ja">ホーム</small></a></li>
+      <li><a href="#everyday" data-g="life">Lifestyle<small lang="ja">暮らし</small></a></li>
+      <li><a href="#food" data-g="food">Food<small lang="ja">食文化</small></a></li>
+      <li><a href="#work" data-g="work">Education &amp; Work<small lang="ja">学び・仕事</small></a></li>
+      <li><a href="#transport" data-g="culture">Culture<small lang="ja">文化</small></a></li>
+      <li><a href="#compare" data-g="compare">Compare<small lang="ja">比較</small></a></li>
+      <li><a href="#quiz" data-g="quiz">Quiz<small lang="ja">クイズ</small></a></li>
+      <li class="ind" id="ind" aria-hidden="true"></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <button class="ib" id="bSearch" aria-label="Search cultural topics" title="Search (/)"><svg><use href="#i-search"/></svg></button>
+    <button class="ib" id="bMarks" aria-label="Open bookmarks" title="Bookmarks"><svg><use href="#i-bm"/></svg><span class="badge" id="bmCount"></span></button>
+    <button class="ib hide-sm" id="bPresent" aria-label="Start presentation mode" title="Presentation mode (P)"><svg><use href="#i-pres"/></svg></button>
+    <button class="ib" id="bTheme" aria-label="Switch to dark mode" title="Theme"><svg><use href="#i-moon"/></svg></button>
+    <button class="ib" id="bMore" aria-label="View options and settings"><svg><use href="#i-more"/></svg></button>
+    <button class="ib burger" id="bMenu" aria-label="Open menu" aria-expanded="false" aria-controls="shoji"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="shoji" id="shoji" aria-hidden="true">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="in" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="ib x" id="mClose" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
+    <a href="#home">Home <small lang="ja">ホーム</small></a>
+    <a href="#everyday">Lifestyle <small lang="ja">暮らし</small></a>
+    <a href="#food">Food <small lang="ja">食文化</small></a>
+    <a href="#work">Education &amp; Work <small lang="ja">学び・仕事</small></a>
+    <a href="#transport">Culture <small lang="ja">文化</small></a>
+    <a href="#compare">Compare <small lang="ja">比較</small></a>
+    <a href="#quiz">Quiz <small lang="ja">クイズ</small></a>
+    <div class="mfil"><button class="chip" id="mPresent">Presentation mode</button></div>
+  </div>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home" data-title="Japan × India" data-g="home">
+  <div class="hero-art-wrap">
+  <svg class="hero-art" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Woodblock-style poster: a red sun behind Mount Fuji, a pagoda and torii on the left, India Gate and a domed silhouette on the right, with cherry blossoms above."><defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+      <radialGradient id="sunG" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#C83A40"/><stop offset="1" stop-color="#A9262E"/></radialGradient>
+      <linearGradient id="fujiG" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="f1"/><stop offset=".85" class="f2"/></linearGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+      <g id="sc"><circle r="28" fill="#ECE4D6" stroke="#B82E35" stroke-opacity=".55" stroke-width="1.4"/><circle r="21" fill="none" stroke="#B82E35" stroke-opacity=".55" stroke-width="1.4"/><circle r="14" fill="none" stroke="#B82E35" stroke-opacity=".55" stroke-width="1.4"/><circle r="7" fill="none" stroke="#B82E35" stroke-opacity=".55" stroke-width="1.4"/></g>
+      <pattern id="seig" width="60" height="30" patternUnits="userSpaceOnUse">
+        <use href="#sc" x="0" y="0"/><use href="#sc" x="60" y="0"/><use href="#sc" x="30" y="15"/><use href="#sc" x="0" y="30"/><use href="#sc" x="60" y="30"/>
+      </pattern>
+      <g id="bl"><ellipse cx="0" cy="-8" rx="5.6" ry="8.6" transform="rotate(0)" fill="#EDD3CB" stroke="#D8B6AC" stroke-width=".8"/><ellipse cx="0" cy="-8" rx="5.6" ry="8.6" transform="rotate(72)" fill="#EDD3CB" stroke="#D8B6AC" stroke-width=".8"/><ellipse cx="0" cy="-8" rx="5.6" ry="8.6" transform="rotate(144)" fill="#EDD3CB" stroke="#D8B6AC" stroke-width=".8"/><ellipse cx="0" cy="-8" rx="5.6" ry="8.6" transform="rotate(216)" fill="#EDD3CB" stroke="#D8B6AC" stroke-width=".8"/><ellipse cx="0" cy="-8" rx="5.6" ry="8.6" transform="rotate(288)" fill="#EDD3CB" stroke="#D8B6AC" stroke-width=".8"/><circle r="2.6" fill="#B82E35"/></g>
+    </defs><rect width="600" height="900" fill="url(#skyG)"/><g class="px" data-d=".16"><circle class="sun" cx="330" cy="300" r="165" fill="url(#sunG)" style="transform-origin:330px 300px"/></g><g class="px" data-d=".09"><path d="M30 650 C150 575 232 470 292 420 Q322 396 352 420 C412 470 494 575 614 650Z" fill="url(#fujiG)"/><path class="snow" d="M292 420 Q322 396 352 420 L374 440 L358 434 L346 452 L334 436 L320 456 L308 438 L296 452 L286 434 L266 442Z"/></g><g class="drift"><ellipse class="mist" cx="300" cy="560" rx="380" ry="30" opacity=".8" filter="url(#blur)"/></g><g class="px" data-d=".05"><path d="M0 606 C120 580 220 596 330 576 C440 558 520 590 600 570 L600 900 L0 900Z" fill="#D8B6AC" opacity=".55"/><path d="M0 640 C150 622 300 638 450 626 C520 620 570 628 600 624 V900H0Z" fill="#A69B87" opacity=".45"/></g><g class="px" data-d=".03"><g fill="#A69B87" opacity=".85" transform="translate(-318 133) scale(.6)"><path fill-rule="evenodd" d="M1300 866 V706 H1292 V694 H1315 V668 H1405 V694 H1428 V706 H1420 V866Z M1338 866 V758 A22 22 0 0 1 1382 758 V866Z"/><path d="M1342 668 Q1360 650 1378 668Z"/><g opacity=".7"><rect x="1440" y="850" width="170" height="16"/><rect x="1480" y="778" width="80" height="72"/><path d="M1484 778 C1480 722 1508 698 1520 680 C1532 698 1560 722 1556 778Z"/><rect x="1519" y="660" width="2" height="22"/><rect x="1450" y="746" width="8" height="104"/><rect x="1582" y="746" width="8" height="104"/><circle cx="1454" cy="744" r="6"/><circle cx="1586" cy="744" r="6"/></g></g><g class="sil"><rect x="34" y="652" width="152" height="8"/><rect x="82.4" y="635" width="55.199999999999996" height="17"/><path d="M50.0 632 Q64.0 627 82.4 618 L137.6 618 Q156.0 627 170.0 632 L156.0 635 L64.0 635Z"/><rect x="90.24" y="609" width="39.52" height="9"/><path d="M58.0 606 Q72.0 601 87.2 592 L132.8 592 Q148.0 601 162.0 606 L148.0 609 L72.0 609Z"/><rect x="94.4" y="583" width="31.200000000000003" height="9"/><path d="M66.0 580 Q80.0 575 92.0 566 L128.0 566 Q140.0 575 154.0 580 L140.0 583 L80.0 583Z"/><rect x="98.56" y="557" width="22.880000000000003" height="9"/><path d="M74.0 554 Q88.0 549 96.8 540 L123.2 540 Q132.0 549 146.0 554 L132.0 557 L88.0 557Z"/><rect x="102.72" y="531" width="14.56" height="9"/><path d="M82.0 528 Q96.0 523 101.6 514 L118.4 514 Q124.0 523 138.0 528 L124.0 531 L96.0 531Z"/><rect x="108.2" y="452" width="3.6" height="62"/><rect x="104" y="500" width="12" height="2.4"/><rect x="104" y="491" width="12" height="2.4"/><rect x="104" y="482" width="12" height="2.4"/><rect x="104" y="473" width="12" height="2.4"/><rect x="104" y="464" width="12" height="2.4"/></g><g fill="#B82E35"><rect x="198" y="612" width="5" height="40"/><rect x="230" y="612" width="5" height="40"/><path d="M188 606 Q216 601 245 606 L246 601 Q216 595 187 601Z"/><rect x="193" y="615" width="47" height="4"/></g></g><g class="drift2"><ellipse class="mist" cx="420" cy="640" rx="360" ry="24" opacity=".7" filter="url(#blur)"/></g><rect class="lake" x="0" y="660" width="600" height="240"/><g fill="#B82E35" opacity=".5"><rect x="230" y="678" width="200" height="4"/><rect x="255" y="692" width="150" height="4"/><rect x="280" y="706" width="100" height="3"/><rect x="305" y="718" width="50" height="3"/></g><rect x="0" y="790" width="600" height="110" fill="url(#seig)" opacity=".5"/><g class="px" data-d="-.05"><path d="M640 40 C560 60 500 104 430 112 C370 118 330 100 270 112" stroke="#20201E" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M520 70 C500 120 492 150 486 184 M430 112 C440 130 452 140 454 152" stroke="#20201E" stroke-width="4" fill="none" stroke-linecap="round"/><use href="#bl" transform="translate(300 104) scale(1) rotate(30)"/><use href="#bl" transform="translate(340 96) scale(0.85) rotate(69)"/><use href="#bl" transform="translate(384 110) scale(1.05) rotate(16)"/><use href="#bl" transform="translate(430 98) scale(0.8) rotate(47)"/><use href="#bl" transform="translate(470 82) scale(1) rotate(60)"/><use href="#bl" transform="translate(520 64) scale(0.9) rotate(8)"/><use href="#bl" transform="translate(560 56) scale(1) rotate(1)"/><use href="#bl" transform="translate(452 150) scale(0.8) rotate(60)"/><use href="#bl" transform="translate(486 180) scale(0.95) rotate(33)"/><use href="#bl" transform="translate(410 140) scale(0.7) rotate(70)"/><use href="#bl" transform="translate(270 118) scale(0.7) rotate(29)"/><use href="#bl" transform="translate(580 110) scale(0.85) rotate(24)"/></g></svg>
+  </div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <p class="hero-vert" lang="ja" aria-label="日本とインド — 暮らしの比較 (Japan and India — a comparison of ways of living)">日本とインド　暮らしの比較</p>
+  <div class="hero-copy">
+    <a class="edlink" href="../">Open the phone edition →</a>
+    <p class="label rv"><span lang="ja">日本 × インド</span> &nbsp;·&nbsp; An interactive cultural exhibition</p>
+    <h1 class="rv" style="--d:.15s">JAPAN<span class="x">×</span>INDIA<span class="t2">Two Countries.<br>Many Ways to Live.</span></h1>
+    <p class="jp rv" lang="ja" style="--d:.35s">異なる文化、共通する価値観</p>
+    <p class="en rv" style="--d:.42s">Different cultures, shared values.</p>
+    <p class="lead rv" style="--d:.5s">Explore the everyday lifestyle, culture and choices that shape life in Japan and India.</p>
+    <div class="cta rv" style="--d:.6s">
+      <a class="btn red" href="#everyday">Start exploring <svg><use href="#i-arr"/></svg></a>
+      <a class="btn" href="#compare">Compare cultures</a>
+    </div>
+  </div>
+  <a class="scrollcue" href="#everyday" aria-label="Scroll to the first chapter">Scroll<i></i></a>
+</section>
+
+<!-- 01 -->
+<section class="band sec" id="everyday" data-title="Everyday Lifestyle" data-g="life">
+  <span class="kanji" aria-hidden="true" lang="ja">暮</span>
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="一">01</span>
+      <div><p class="label">The big picture · <span lang="ja">日常生活 — daily life</span></p>
+        <h2>Different rhythms, shared priorities</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">A comparison of common patterns—not rules that apply to every person.</p>
+        <p class="kcap"><span lang="ja">暮</span>The large character behind this chapter is <i>kurashi</i> — "living, everyday life".</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">日常生活</p><button class="bm" data-bm="sec-everyday"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="ev">
+      <p class="big rv">Punctual routines and <em>shared spaces</em> on one side; extraordinary <em>diversity</em> and close family networks on the other — with tradition and modern life side by side in both.</p>
+      <figure class="p1 ph rvi" data-c="jp"><img data-img="3" alt="A student in a school uniform smiling on a busy Japanese city street" loading="lazy"></figure>
+      <div class="colj rv" data-c="jp">
+        <span class="flag"><i></i>Japan <small>日本</small></span>
+        <h3>Coordinated routines</h3>
+        <ul class="dash"><li>Daily life is often shaped by punctual public systems and carefully coordinated routines.</li><li>Shared spaces and public etiquette receive strong attention.</li><li>Traditions coexist with highly modern urban life.</li></ul>
+      </div>
+      <figure class="p2 ph rvi" data-c="in" style="--d:.15s"><img data-img="4" alt="A woman smiling as she holds a cup of tea in an Indian café" loading="lazy"></figure>
+      <div class="coli in-c rv" data-c="in">
+        <span class="flag in"><i></i>India <small lang="hi">भारत</small></span>
+        <h3>Many ways of life</h3>
+        <ul class="dash"><li>Daily life can feel highly varied across regions, languages and communities.</li><li>Family networks and social connections are important in many households.</li><li>Traditions and rapid modern change often sit side by side.</li></ul>
+      </div>
+    </div>
+    <div class="shared rv" data-c="both">
+      <div><span class="flag both"><i></i>Shared values <small lang="ja">調和 — harmony</small></span>
+        <p class="sub" style="margin-top:14px">Both countries value education, family, good food and community—though people express these priorities in different ways.</p></div>
+      <div><div class="sv" id="sv"></div></div>
+      <p class="svd" id="svd" aria-live="polite">Select a value to see how it shows up in both places.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="band sec" id="home-life" data-title="Home Life" data-g="life">
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="二">02</span>
+      <div><p class="label">At home · <span lang="ja">住まい — home</span></p>
+        <h2>Home life and the shape of a day</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">Housing, household size and daily schedules differ widely between city and rural settings.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">住まい</p><button class="bm" data-bm="sec-home"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="homeg">
+      <div class="rv">
+        <div class="cmp" id="cmp" style="--x:50%">
+          <div class="pane pi" data-c="in"><img data-img="6" alt="Entrance of an Indian home with a wooden door and potted plants"></div>
+          <div class="pane pj" data-c="jp"><img data-img="5" alt="A Japanese room with tatami mats and sliding shoji doors opening onto a garden"></div>
+          <span class="tag tj flag"><i></i>Japan <small>日本</small></span>
+          <span class="tag ti flag in"><i></i>India <small lang="hi">भारत</small></span>
+          <div class="rail" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Slide the shoji panel to compare the Japanese room (left) and Indian home (right)">
+          <div id="hsWrap"></div>
+        </div>
+        <p class="howto">Drag the shoji frame to slide between homes. Tap a numbered marker to read about a custom.</p>
+      </div>
+      <div class="rv" style="--d:.15s">
+        <div class="hsp" id="hsp" aria-live="polite"><p class="label">Household customs</p><h3>Choose a marker</h3><p>Each numbered point on the photographs opens a short note about living spaces and customs.</p></div>
+        <h3 style="margin:34px 0 4px;font-size:26px">A useful contrast</h3>
+        <ul class="dash contrast" data-c="both">
+          <li>Compact urban homes and efficient use of space are common in many Japanese cities. In India, home styles range from apartments to larger multi-generational houses.</li>
+          <li>Shoes are commonly removed before entering many Japanese homes; household customs in India vary, but removing footwear is also common in many homes.</li>
+          <li>Family arrangements vary: living independently, with parents or in extended-family households can be found in both countries.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="band sec" id="food" data-title="Food Culture" data-g="food">
+  <span class="kanji" aria-hidden="true" lang="ja">食</span>
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="三">03</span>
+      <div><p class="label">Food culture · <span lang="ja">食文化</span></p>
+        <h2>Food is routine—and identity</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">Both cuisines are regional, seasonal and diverse; these are broad examples rather than fixed national menus.</p>
+        <p class="kcap"><span lang="ja">食</span><i>shoku</i> — "food, eating". India's names are shown in Hindi; India has many languages and each region has its own words.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">食文化</p><button class="bm" data-bm="sec-food"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="ftabs rv" role="group" aria-label="Filter the menu">
+      <button class="chip" data-ff="all" aria-pressed="true">All</button>
+      <button class="chip" data-ff="jp" aria-pressed="false">Japan 日本</button>
+      <button class="chip" data-ff="in" aria-pressed="false">India भारत</button>
+      <button class="chip" data-ff="both" aria-pressed="false">Both 共通</button>
+    </div>
+    <div class="menu-wrap">
+      <div class="menu rv"><div class="mcols" id="mcols"></div></div>
+      <aside class="fpanel rv" id="fpanel" aria-live="polite" style="--d:.15s"></aside>
+    </div>
+    <p class="note vegnote rv" data-c="both">Both countries have vegetarian and non-vegetarian traditions. Meals are also social: family dining, school or workplace meals, street food and celebrations all shape food culture.</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="band sec" id="work" data-title="Education and Work" data-g="work">
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="四">04</span>
+      <div><p class="label">Study and work · <span lang="ja">学びと仕事</span></p>
+        <h2>Learning, careers and the working day</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">School calendars, work hours and workplace expectations vary by institution and industry.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">学びと仕事</p><button class="bm" data-bm="sec-work"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="toggle rv" role="tablist" aria-label="Education or work">
+      <button role="tab" id="tEdu" aria-selected="true" aria-controls="magp" data-ew="edu">Education<small lang="ja">学び</small></button>
+      <button role="tab" id="tWork" aria-selected="false" aria-controls="magp" data-ew="work">Work<small lang="ja">仕事</small></button>
+    </div>
+    <div class="mag rv" id="magp" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="band sec" id="transport" data-title="Transportation" data-g="culture">
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="五">05</span>
+      <div><p class="label">Getting around · <span lang="ja">交通 — transport</span></p>
+        <h2>Mobility shapes the everyday experience</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">The best transport choice depends on the city, distance, cost and local infrastructure. Select a station to learn more.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">交通</p><button class="bm" data-bm="sec-transport"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="rmap rv" id="rmap"></div>
+    <div class="tpanel" id="tpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="band sec" id="etiquette" data-title="Social Etiquette" data-g="culture">
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="六">06</span>
+      <div><p class="label">Social habits · <span lang="ja">礼儀 — etiquette</span></p>
+        <h2>Etiquette, respect and everyday interactions</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">Small gestures can communicate consideration—but customs are never identical across all communities.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">礼儀</p><button class="bm" data-bm="sec-etiquette"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="etq" id="etq"></div>
+    <p class="note rv" style="margin-top:36px" data-c="both">In both cultures, politeness is shaped by age, setting, relationship and local tradition.</p>
+    <div class="scn rv" id="scn"></div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="band sec" id="festivals" data-title="Festivals and Leisure" data-g="culture">
+  <span class="kanji" aria-hidden="true" lang="ja">祭</span>
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="七">07</span>
+      <div><p class="label">Community and leisure · <span lang="ja">祭り — festivals</span></p>
+        <h2>Festivals, seasons and time together</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">Celebrations bring people together, even when the calendar and customs differ. The gallery runs roughly through the year; select a festival to open it.</p>
+        <p class="kcap"><span lang="ja">祭</span><i>matsuri</i> — "festival".</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">四季の祭り</p><button class="bm" data-bm="sec-festivals"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="fhead">
+      <div class="seasons" id="seasons" style="flex:1;max-width:640px" aria-hidden="true"><span data-s="winter">冬 Winter</span><span data-s="spring">春 Spring</span><span data-s="summer">夏 Summer</span><span data-s="autumn">秋 Autumn</span><span data-s="lunar">月 Lunar</span></div>
+      <div class="gnav"><button id="gPrev" aria-label="Previous festival"><svg><use href="#i-l"/></svg></button><button id="gNext" aria-label="Next festival"><svg><use href="#i-r"/></svg></button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Festival gallery — use left and right arrow keys"></div>
+    <div class="leis rv" data-c="both">
+      <div><span class="flag both"><i></i>Shared leisure <small lang="ja">余暇</small></span>
+        <p class="sub" style="margin-top:14px">Leisure can mean parks, cafés, sports, shopping, films, gaming, family visits or time outdoors. Modern interests overlap, while local traditions give each place its own character.</p></div>
+      <div class="lgrid" id="lgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="band sec" id="modern" data-title="Modern Life" data-g="culture">
+  <svg class="city" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g><rect x="0" y="249" width="48" height="151" fill="#2A2926"/><rect x="8" y="263" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="8" y="279" width="5" height="7" fill="#D0444A"/><rect x="21" y="311" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="21" y="327" width="5" height="7" fill="#D0444A"/><rect x="34" y="327" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="21" y="375" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="34" y="375" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="57" y="161" width="99" height="239" fill="#2A2926"/><rect x="130" y="175" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="117" y="191" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="117" y="207" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="130" y="223" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="143" y="223" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="91" y="239" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="104" y="287" width="5" height="7" fill="#D0444A"/><rect x="117" y="303" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="65" y="319" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="78" y="335" width="5" height="7" fill="#D0444A"/><rect x="117" y="367" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="143" y="367" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="117" y="383" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="170" y="222" width="72" height="178" fill="#2A2926"/><rect x="204" y="236" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="204" y="252" width="5" height="7" fill="#D0444A"/><rect x="191" y="300" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="247" y="284" width="68" height="116" fill="#2A2926"/><rect x="268" y="330" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="321" y="303" width="56" height="97" fill="#2A2926"/><rect x="329" y="365" width="5" height="7" fill="#D0444A"/><rect x="342" y="365" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="387" y="99" width="64" height="301" fill="#2A2926"/><rect x="408" y="113" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="395" y="145" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="395" y="177" width="5" height="7" fill="#D0444A"/><rect x="395" y="209" width="5" height="7" fill="#D0444A"/><rect x="421" y="209" width="5" height="7" fill="#D0444A"/><rect x="434" y="209" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="408" y="241" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="434" y="241" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="395" y="257" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="421" y="257" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="395" y="273" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="395" y="369" width="5" height="7" fill="#D0444A"/><rect x="421" y="385" width="5" height="7" fill="#D0444A"/><rect x="466" y="209" width="52" height="191" fill="#2A2926"/><rect x="474" y="271" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="474" y="319" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="487" y="335" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="530" y="131" width="103" height="269" fill="#2A2926"/><rect x="616" y="145" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="538" y="161" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="603" y="161" width="5" height="7" fill="#D0444A"/><rect x="616" y="161" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="590" y="177" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="603" y="209" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="616" y="209" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="577" y="257" width="5" height="7" fill="#D0444A"/><rect x="538" y="273" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="590" y="273" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="590" y="289" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="538" y="305" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="603" y="305" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="577" y="321" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="551" y="337" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="577" y="337" width="5" height="7" fill="#D0444A"/><rect x="551" y="353" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="616" y="369" width="5" height="7" fill="#D0444A"/><rect x="649" y="165" width="104" height="235" fill="#2A2926"/><rect x="670" y="195" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="683" y="195" width="5" height="7" fill="#D0444A"/><rect x="709" y="195" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="709" y="211" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="696" y="227" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="735" y="227" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="722" y="259" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="709" y="275" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="722" y="275" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="657" y="307" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="722" y="307" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="670" y="339" width="5" height="7" fill="#D0444A"/><rect x="709" y="339" width="5" height="7" fill="#D0444A"/><rect x="722" y="355" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="735" y="355" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="696" y="371" width="5" height="7" fill="#D0444A"/><rect x="657" y="387" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="696" y="387" width="5" height="7" fill="#D0444A"/><rect x="761" y="215" width="72" height="185" fill="#2A2926"/><rect x="769" y="229" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="808" y="229" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="808" y="245" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="808" y="277" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="821" y="293" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="808" y="309" width="5" height="7" fill="#D0444A"/><rect x="808" y="357" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="769" y="373" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="839" y="168" width="83" height="232" fill="#2A2926"/><rect x="847" y="182" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="860" y="214" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="899" y="214" width="5" height="7" fill="#D0444A"/><rect x="860" y="262" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="873" y="262" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="873" y="278" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="899" y="294" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="899" y="326" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="847" y="358" width="5" height="7" fill="#D0444A"/><rect x="899" y="358" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="847" y="374" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="860" y="390" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="936" y="189" width="71" height="211" fill="#2A2926"/><rect x="970" y="203" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="944" y="219" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="996" y="219" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="983" y="251" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="957" y="267" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="996" y="283" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="944" y="315" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="983" y="315" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="996" y="315" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="970" y="347" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="983" y="347" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="996" y="379" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1012" y="290" width="75" height="110" fill="#2A2926"/><rect x="1046" y="304" width="5" height="7" fill="#D0444A"/><rect x="1072" y="320" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1033" y="352" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1020" y="368" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1033" y="368" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1046" y="368" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1100" y="243" width="45" height="157" fill="#2A2926"/><rect x="1134" y="289" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1121" y="305" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1134" y="337" width="5" height="7" fill="#D0444A"/><rect x="1121" y="353" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1161" y="179" width="50" height="221" fill="#2A2926"/><rect x="1169" y="209" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1182" y="209" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1195" y="241" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1169" y="257" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1195" y="305" width="5" height="7" fill="#D0444A"/><rect x="1218" y="143" width="52" height="257" fill="#2A2926"/><rect x="1239" y="157" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1252" y="157" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1226" y="205" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1239" y="221" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1239" y="253" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1252" y="269" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1239" y="285" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1226" y="301" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1252" y="333" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1226" y="349" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1280" y="206" width="74" height="194" fill="#2A2926"/><rect x="1327" y="220" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1314" y="236" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1301" y="268" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1314" y="268" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1301" y="284" width="5" height="7" fill="#D0444A"/><rect x="1314" y="284" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1327" y="284" width="5" height="7" fill="#D0444A"/><rect x="1327" y="316" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1288" y="348" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1288" y="364" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1367" y="300" width="67" height="100" fill="#2A2926"/><rect x="1414" y="314" width="5" height="7" fill="#D0444A"/><rect x="1414" y="330" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1401" y="346" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1375" y="362" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1448" y="196" width="87" height="204" fill="#2A2926"/><rect x="1482" y="210" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1521" y="226" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1521" y="242" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1456" y="258" width="5" height="7" fill="#D0444A"/><rect x="1508" y="258" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1495" y="274" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1508" y="274" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1469" y="290" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1482" y="290" width="5" height="7" fill="#D0444A"/><rect x="1495" y="370" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1552" y="122" width="90" height="278" fill="#2A2926"/><rect x="1599" y="152" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1625" y="168" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1560" y="184" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1560" y="200" width="5" height="7" fill="#D0444A"/><rect x="1599" y="200" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1612" y="200" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1560" y="216" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1586" y="232" width="5" height="7" fill="#D0444A"/><rect x="1560" y="248" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1560" y="264" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1612" y="280" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1586" y="296" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1612" y="296" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1573" y="312" width="5" height="7" fill="#D0444A"/><rect x="1612" y="328" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1586" y="344" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1599" y="360" width="5" height="7" fill="#EDE6DA" opacity=".55"/><rect x="1625" y="360" width="5" height="7" fill="#EDE6DA" opacity=".55"/><path d="M1180 400 L1222 120 L1264 400 M1196 300 H1248 M1206 220 H1238 M1222 120 V60" stroke="#D0444A" stroke-width="3" fill="none" opacity=".8"/><path d="M0 399 H1600" stroke="#D0444A" stroke-width="1.5"/></g></svg>
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="八">08</span>
+      <div><p class="label">Modern life · <span lang="ja">伝統と現代 — tradition and the modern</span></p>
+        <h2>Tradition and technology side by side</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z" style="fill:#D0444A"/></svg>
+        <p class="sub">Both countries combine long-standing customs with fast-changing urban lifestyles.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">現代の暮らし</p><button class="bm" data-bm="sec-modern" style="color:#B5AC9D;border-color:rgba(237,230,218,.3)"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="mtog rv" role="tablist" aria-label="Modern or traditional">
+      <button role="tab" aria-selected="true" data-mt="modern" aria-controls="mod">Modern<small lang="ja">現代</small></button>
+      <button role="tab" aria-selected="false" data-mt="trad" aria-controls="mod">Tradition<small lang="ja">伝統</small></button>
+    </div>
+    <div class="mod rv" id="mod" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="band sec" id="compare" data-title="Comparison Dashboard" data-g="compare">
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="seal" data-k="九">09</span>
+      <div><p class="label">At a glance · <span lang="ja">比較 — comparison</span></p>
+        <h2>Different routines. Shared human values.</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">A quick summary of broad tendencies—individual experiences will always differ. Choose a category.</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p class="vert" lang="ja">比較</p><button class="bm" data-bm="sec-compare"><svg><use href="#i-bm"/></svg>Save</button></div>
+    </header>
+    <div class="rv">
+      <div class="dtabs" role="tablist" aria-label="Comparison categories" id="dtabs"></div>
+      <div class="dpanel" id="dpanel" role="tabpanel" aria-live="polite"></div>
+      <div class="dtools">
+        <p class="cap" style="margin:0">Qualitative comparison only — no scores or rankings.</p>
+        <button class="btn" id="bSummary"><svg><use href="#i-print"/></svg>Print-friendly summary</button>
+      </div>
+      <details class="tbl" id="tbl"><summary>Full comparison table</summary><div class="scroll"><table class="stack" id="ctable"></table></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="band sec" id="quiz" data-title="Cultural Quiz" data-g="quiz">
+  <div class="wrap">
+    <header class="sh rv" style="max-width:880px;margin-inline:auto">
+      <span class="seal" data-k="試">10</span>
+      <div><p class="label">Test your understanding · <span lang="ja">文化クイズ</span></p>
+        <h2>The cultural quiz</h2><svg class="brush" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 3 238 6C170 10 90 13 4 14Z"/></svg>
+        <p class="sub">Ten questions drawn from the exhibition. Each answer comes with a short explanation.</p></div>
+      <p class="vert" lang="ja">文化クイズ</p>
+    </header>
+    <div class="qz rv" id="qz"></div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="close sec" id="closing" data-title="Shared Human Values" data-g="compare">
+  <svg class="land" viewBox="0 330 1600 570" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" class="sky1"/><stop offset="1" class="sky2"/></linearGradient><pattern id="seig2" width="60" height="30" patternUnits="userSpaceOnUse"><use href="#sc" x="0" y="0"/><use href="#sc" x="60" y="0"/><use href="#sc" x="30" y="15"/><use href="#sc" x="0" y="30"/><use href="#sc" x="60" y="30"/></pattern><pattern id="jaali" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M18 2 L34 18 L18 34 L2 18Z" fill="none" stroke="#C9782B" stroke-opacity=".6" stroke-width="1.3"/><circle cx="18" cy="18" r="4" fill="none" stroke="#C9782B" stroke-opacity=".6"/></pattern></defs><rect width="1600" height="900" fill="url(#lsky)"/><circle cx="800" cy="700" r="170" fill="#B82E35" opacity=".92"/><path d="M90 760 C220 690 330 600 400 548 Q430 526 460 548 C530 600 640 690 760 760Z" fill="#A69B87" opacity=".7"/><path class="snow" d="M400 548 Q430 526 460 548 L478 566 L462 560 L450 576 L438 562 L424 580 L412 562 L398 574 L388 560 L372 566Z"/><g fill="#20201E" opacity=".85"><rect x="564" y="760" width="152" height="8"/><rect x="614.8" y="743" width="50.4" height="17"/><path d="M584.0 740 Q598.0 735 614.8 726 L665.2 726 Q682.0 735 696.0 740 L682.0 743 L598.0 743Z"/><rect x="622.32" y="717" width="35.36" height="9"/><path d="M592.0 714 Q606.0 709 619.6 700 L660.4 700 Q674.0 709 688.0 714 L674.0 717 L606.0 717Z"/><rect x="626.48" y="691" width="27.04" height="9"/><path d="M600.0 688 Q614.0 683 624.4 674 L655.6 674 Q666.0 683 680.0 688 L666.0 691 L614.0 691Z"/><rect x="630.64" y="665" width="18.72" height="9"/><path d="M608.0 662 Q622.0 657 629.2 648 L650.8 648 Q658.0 657 672.0 662 L658.0 665 L622.0 665Z"/><rect x="638.2" y="586" width="3.6" height="62"/><rect x="634" y="634" width="12" height="2.4"/><rect x="634" y="625" width="12" height="2.4"/><rect x="634" y="616" width="12" height="2.4"/><rect x="634" y="607" width="12" height="2.4"/><rect x="634" y="598" width="12" height="2.4"/></g><g fill="#A69B87" opacity=".8"><path fill-rule="evenodd" d="M980 760 V640 H974 V630 H992 V610 H1062 V630 H1080 V640 H1074 V760Z M1010 760 V680 A17 17 0 0 1 1044 680 V760Z"/><rect x="1160" y="680" width="120" height="80"/><path d="M1166 680 C1162 630 1200 606 1220 584 C1240 606 1278 630 1274 680Z"/><rect x="1219" y="560" width="2" height="26"/><rect x="1130" y="640" width="10" height="120"/><rect x="1300" y="640" width="10" height="120"/><circle cx="1135" cy="638" r="7"/><circle cx="1305" cy="638" r="7"/></g><path d="M0 760 C300 740 500 770 800 756 C1100 742 1300 772 1600 750 V900 H0Z" fill="#D8B6AC" opacity=".55"/><rect y="790" width="1600" height="110" class="lake"/><g fill="#B82E35" opacity=".45"><rect x="690" y="806" width="220" height="4"/><rect x="720" y="820" width="160" height="4"/><rect x="750" y="834" width="100" height="3"/></g><rect y="850" width="800" height="50" fill="url(#seig2)" opacity=".6"/><rect x="800" y="850" width="800" height="50" fill="url(#jaali)" opacity=".9"/><path d="M800 850 V900" stroke="#B82E35" stroke-width="2"/></svg>
+  <span class="kanji" aria-hidden="true" lang="ja">和</span>
+  <div class="wrap">
+    <p class="label rv"><span lang="ja">調和</span> · Harmony</p>
+    <h2 class="rv" style="margin-top:16px;--d:.1s">Different Routines.<br>Shared Human Values.</h2>
+    <p class="sub rv" style="--d:.2s">Japan and India may live differently, but both show how culture, community and change shape everyday life.</p>
+    <div class="cta rv" style="--d:.3s"><a class="btn red" href="#compare">Revisit the comparison <svg><use href="#i-arr"/></svg></a><a class="btn" href="#quiz">Take the cultural quiz</a></div>
+    <p class="kcap rv" style="margin-top:28px;--d:.4s"><span lang="ja">和</span><i>wa</i> — "harmony, peace".</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div><a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="#B82E35"/></svg><span><b>JAPAN × INDIA</b><small lang="ja">日本 × インド</small></span></a>
+      <p class="fine">Content is based on the provided cultural comparison presentation, "India and Japan — Lifestyle Comparison". Lifestyles vary across regions, households, generations and individuals; neither country is presented as superior.</p></div>
+    <div><nav aria-label="Footer"><a href="#home">Home</a><a href="#everyday">Lifestyle</a><a href="#home-life">Home life</a><a href="#food">Food</a><a href="#work">Education &amp; Work</a><a href="#transport">Transport</a><a href="#etiquette">Etiquette</a><a href="#festivals">Festivals</a><a href="#modern">Modern life</a><a href="#compare">Compare</a><a href="#quiz">Quiz</a></nav>
+      <p class="fine">Keyboard: <b>/</b> search · <b>P</b> presentation mode · arrow keys to move between sections while presenting. Bookmarks, theme, quiz scores and reading position are saved in this browser only.</p>
+      <p class="fine"><a href="../" style="color:var(--red)">Open the desktop edition →</a></p></div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Chapters">
+  <a href="#home" data-tg="home" class="on"><span lang="ja" aria-hidden="true">始</span>Home</a>
+  <a href="#everyday" data-tg="life"><span lang="ja" aria-hidden="true">暮</span>Life</a>
+  <a href="#food" data-tg="food"><span lang="ja" aria-hidden="true">食</span>Food</a>
+  <a href="#transport" data-tg="culture"><span lang="ja" aria-hidden="true">文</span>Culture</a>
+  <a href="#compare" data-tg="compare"><span lang="ja" aria-hidden="true">比</span>Compare</a>
+  <a href="#quiz" data-tg="quiz"><span lang="ja" aria-hidden="true">問</span>Quiz</a>
+</nav>
+<div class="modal" id="mModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box mset" role="dialog" aria-modal="true" aria-label="View options"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <p class="label">View · <span lang="ja">表示</span></p>
+  <h4>Highlight content</h4>
+  <div class="chips"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="jp" aria-pressed="false">Japan 日本</button><button class="chip" data-f="in" aria-pressed="false">India भारत</button><button class="chip" data-f="both" aria-pressed="false">Both 共通</button></div>
+  <h4>Chapters</h4>
+  <div class="chips"><a class="chip" href="#home-life" data-close style="display:inline-flex;align-items:center;text-decoration:none">Home life</a><a class="chip" href="#work" data-close style="display:inline-flex;align-items:center;text-decoration:none">Study &amp; work</a><a class="chip" href="#etiquette" data-close style="display:inline-flex;align-items:center;text-decoration:none">Etiquette</a><a class="chip" href="#festivals" data-close style="display:inline-flex;align-items:center;text-decoration:none">Festivals</a><a class="chip" href="#modern" data-close style="display:inline-flex;align-items:center;text-decoration:none">Modern life</a></div>
+  <h4>Settings</h4>
+  <button class="btn" id="mTheme">Switch to dark mode</button>
+  <button class="btn" id="mPres">Chapter-by-chapter mode</button>
+  <button class="btn" id="mSum">Comparison summary</button>
+  <a class="btn red" href="../">Open the desktop edition</a>
+</div></div>
+<div class="modal" id="pModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box" role="dialog" aria-modal="true"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button><div class="sheetpanel" id="pBody"></div></div></div>
+
+<div class="vf" role="group" aria-label="Content filter"><span lang="ja">表示</span>
+  <button data-f="all" aria-pressed="true">All</button><button data-f="jp" aria-pressed="false">Japan</button><button data-f="in" aria-pressed="false">India</button><button data-f="both" aria-pressed="false">Both</button>
+</div>
+<button id="top" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
+
+<div class="hud" aria-label="Presentation controls">
+  <button class="ib" id="hPrev" aria-label="Previous section"><svg><use href="#i-l"/></svg></button>
+  <span id="hLbl" aria-live="polite"></span>
+  <button class="ib" id="hNext" aria-label="Next section"><svg><use href="#i-r"/></svg></button>
+  <button class="ib" id="hExit" aria-label="Exit presentation mode"><svg><use href="#i-x"/></svg></button>
+</div>
+
+<div class="modal" id="fModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box" role="dialog" aria-modal="true" aria-labelledby="fmT"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button><div id="fmBody"></div></div></div>
+<div class="modal" id="sModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box" role="dialog" aria-modal="true" aria-label="Search cultural topics"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <p class="label">Search · <span lang="ja">検索</span></p>
+  <div class="sin" style="margin-top:14px"><svg><use href="#i-search"/></svg><input id="sIn" type="search" placeholder="Try “tea”, “rail”, “Diwali”, “shoes”…" aria-label="Search topics" autocomplete="off"></div>
+  <div class="qs" id="sQuick"></div>
+  <ul class="res" id="sRes"></ul></div></div>
+<div class="modal" id="bModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box" role="dialog" aria-modal="true" aria-label="Bookmarked topics"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <p class="label">Bookmarks · <span lang="ja">栞 — shiori</span></p><h3 style="font-size:34px;margin:8px 0 4px">Saved topics</h3>
+  <ul class="res" id="bRes"></ul></div></div>
+<div class="modal" id="sumModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box sumsheet" role="dialog" aria-modal="true" aria-labelledby="sumT"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <p class="label">Japan × India · <span lang="ja">比較のまとめ</span></p><h3 id="sumT">Cultural comparison summary</h3>
+  <p class="cap">Broad tendencies from the presentation — individual experiences will always differ.</p>
+  <div id="sumBody"></div>
+  <div class="sumbtns"><button class="btn red" id="bPrint"><svg><use href="#i-print"/></svg>Print</button><button class="btn" id="bCopy">Copy as text</button></div>
+  <p class="cap" id="printHint">If the print dialog doesn't open here, press Ctrl + P (⌘ + P on Mac) while this summary is open — only the summary will print.</p></div></div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><span id="toastB"></span></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PHONE=document.documentElement.dataset.ed==='phone';let booted=false;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem('jxi.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('jxi.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG={1:"../assets/img/p1.jpg",2:"../assets/img/p2.jpg",3:"../assets/img/p3.jpg",4:"../assets/img/p4.jpg",5:"../assets/img/p5.jpg",6:"../assets/img/p6.jpg",7:"../assets/img/p7.jpg",8:"../assets/img/p8.jpg",9:"../assets/img/p9.jpg",10:"../assets/img/p10.jpg",11:"../assets/img/p11.jpg",12:"../assets/img/p12.jpg",13:"../assets/img/p13.jpg"};
+const img=(k,alt)=>`<img data-img="${k}" alt="${esc(alt)}" loading="lazy">`;
+const bmBtn=(id,label='Save')=>`<button class="bm" data-bm="${id}" aria-pressed="false"><svg><use href="#i-bm"/></svg>${label}</button>`;
+function hydrateImgs(root=document){$$('img[data-img]',root).forEach(i=>{if(i.dataset.done)return;i.dataset.done=1;i.addEventListener('error',()=>i.classList.add('broken'));i.src=IMG[i.dataset.img]||''})}
+
+/* ---------- DATA ---------- */
+const VALUES=[
+ {id:'edu',k:'学',t:'Education',d:'Education is a shared priority. In Japan it is often expressed through group routines and punctuality at school; in India through a wide range of boards, institutions and pathways.'},
+ {id:'fam',k:'家',t:'Family',d:'Family matters in both. Households range from people living independently to living with parents or in extended-family homes — in Japan and in India.'},
+ {id:'food',k:'食',t:'Good food',d:'Food is both routine and identity: regional, seasonal and social in both countries, from family meals to festival dishes.'},
+ {id:'com',k:'和',t:'Community',d:'Community shows up as consideration in shared spaces, hospitality to guests, neighbourhood festivals and time spent together.'}];
+const HOTS=[
+ {id:'j1',c:'jp',x:20,y:68,t:'Compact, efficient rooms',d:'Compact urban homes are common in many Japanese cities, so rooms are often arranged to stay flexible and make efficient use of space.'},
+ {id:'j2',c:'jp',x:10,y:28,t:'Sliding screens',d:'Sliding doors and paper screens like the shoji in this room save space and let a room open up or close off as needed.'},
+ {id:'j3',c:'jp',x:36,y:86,t:'Shoes off at the entrance',d:'Shoes are commonly removed before entering many Japanese homes, usually at a small entry area called the genkan.'},
+ {id:'i1',c:'in',x:66,y:58,t:'Footwear at the door',d:'Household customs in India vary, but removing footwear before entering is also common in many homes.'},
+ {id:'i2',c:'in',x:86,y:26,t:'Many kinds of home',d:'Home styles range from city apartments to larger multi-generational houses, depending on region and setting.'},
+ {id:'i3',c:'in',x:80,y:84,t:'Family arrangements',d:'Living independently, with parents or in extended-family households can all be found — in India and in Japan.'}];
+const FOOD=[
+ {id:'rice-jp',c:'jp',n:'Rice',o:'ご飯',r:'gohan',d:'Rice is a staple of many Japanese meals, usually served with soup and side dishes. The word gohan can mean both "cooked rice" and "a meal".'},
+ {id:'noodles',c:'jp',n:'Noodles',o:'麺',r:'men',d:'Noodles such as soba, udon and ramen appear in everyday meals, from quick lunches to home cooking; broths and styles vary by region.'},
+ {id:'fish',c:'jp',n:'Fish',o:'魚',r:'sakana',d:'Fish and seafood are common in many meals — grilled, simmered or served raw, depending on the dish and the season.'},
+ {id:'soups',c:'jp',n:'Soups',o:'汁物',r:'shirumono',d:'Soups such as miso soup are a familiar part of many meals and are often served alongside rice.'},
+ {id:'veg-jp',c:'jp',n:'Vegetables',o:'野菜',r:'yasai',d:'Seasonal vegetables appear in side dishes, pickles and simmered dishes; eating with the seasons is a valued idea.'},
+ {id:'ferm',c:'jp',n:'Fermented foods',o:'発酵食品',r:'hakkō shokuhin',d:'Fermented foods such as miso, soy sauce and pickles are widely used to build flavour.'},
+ {id:'rice-in',c:'in',n:'Rice',o:'चावल',r:'chāwal',d:'Rice is widely eaten and is especially central in many southern, eastern and coastal regions, served with lentils, vegetables and curries.'},
+ {id:'breads',c:'in',n:'Wheat breads',o:'रोटी',r:'roṭī',d:'Wheat breads such as roti, chapati and paratha are everyday staples in many households, particularly in parts of northern and western India.'},
+ {id:'lentils',c:'in',n:'Lentils',o:'दाल',r:'dāl',d:'Lentils and pulses, cooked as dal and in many other dishes, are an everyday part of meals in many households.'},
+ {id:'curries',c:'in',n:'Regional curries',o:'करी',r:'karī',d:'"Curry" is a broad label: Indian cooking includes countless regional dishes and gravies, each with its own spices and techniques.'},
+ {id:'veg-in',c:'in',n:'Vegetables',o:'सब्ज़ी',r:'sabzī',d:'Vegetable dishes (sabzi) change with the season and region, cooked dry or with gravy.'},
+ {id:'spices',c:'in',n:'Spices',o:'मसाले',r:'masāle',d:'Spices and spice blends are combined differently across regions; flavours range from mild to intense.'},
+ {id:'rice-both',c:'both',n:'Rice, two ways',o:'ご飯 · चावल',r:'gohan · chāwal',d:'Rice matters in both countries, though it is cooked, served and eaten in different ways.'},
+ {id:'vegtrad',c:'both',n:'Veg & non-veg',o:'菜食 · शाकाहार',r:'saishoku · shākāhār',d:'Both countries have vegetarian and non-vegetarian traditions. What people eat depends on family, region, religion and personal choice — not nationality alone.'},
+ {id:'social',c:'both',n:'Meals together',o:'食卓 · साथ',r:'shokutaku · sāth',d:'Meals are social in both: family dining, school or workplace meals, street food and celebrations all shape food culture.'},
+ {id:'season',c:'both',n:'Regional & seasonal',o:'旬 · मौसम',r:'shun · mausam',d:'Both cuisines are regional and seasonal — these are broad examples rather than fixed national menus.'}];
+const EDU={
+ edu:{jp:{t:'Group responsibility',p:['School routines often emphasize group responsibility, punctuality and shared duties.','In many schools, students take turns with shared tasks such as serving lunch or cleaning classrooms.','School calendars and routines vary by institution.']},
+      in:{t:'Diverse pathways',p:['Education pathways are diverse, with major differences across boards, states and institutions.','Schools may follow national or state boards, and the language of instruction can vary.','Calendars and routines vary by institution and region.']},
+      s:'Both treat education as a shared priority — expressed through different structures.'},
+ work:{jp:{t:'Coordination & consensus',p:['Workplaces may place importance on coordination and team consensus.','Punctuality and planning ahead are widely valued.','Work hours and expectations vary by company and industry.']},
+      in:{t:'Many kinds of work',p:['Work culture ranges from formal offices to start-ups, family businesses and informal work.','Large technology hubs sit alongside small family enterprises.','Expectations vary by industry, city and organisation.']},
+      s:'Work hours and workplace expectations vary by institution and industry in both countries.'}};
+const STN=[
+ {id:'shinkansen',c:'jp',n:'Shinkansen',o:'新幹線',d:'High-speed rail connects many major Japanese cities. Like much of the rail system, it places strong emphasis on keeping to the timetable.',pic:11},
+ {id:'rail',c:'jp',n:'Rail networks',o:'鉄道',d:'Conventional rail lines link cities, suburbs and towns, and commuter trains are part of daily routines in large metropolitan areas.'},
+ {id:'metro-jp',c:'jp',n:'Metro',o:'地下鉄',d:'Major Japanese cities are known for extensive metro networks, with clear signs, timetables and an expectation of quiet carriages.'},
+ {id:'trains',c:'in',n:'Trains',o:'रेल',d:'Railways connect cities, towns and villages across long distances, serving both daily commutes and long journeys.',pic:12},
+ {id:'metro-in',c:'in',n:'Metro',o:'मेट्रो',d:'Metro systems operate in a growing number of large cities and have expanded in recent years.'},
+ {id:'bus',c:'in',n:'Buses',o:'बस',d:'City and intercity buses serve many routes, from short local trips to overnight journeys.'},
+ {id:'auto',c:'in',n:'Auto-rickshaws',o:'ऑटो',d:'Three-wheeled auto-rickshaws offer flexible short trips in many towns and cities.'},
+ {id:'two',c:'in',n:'Two-wheelers',o:'दोपहिया',d:'Scooters and motorcycles are a common, flexible way to move through busy streets.'},
+ {id:'car',c:'in',n:'Cars',o:'कार',d:'Cars are used for commuting, family trips and travel between cities; road conditions and traffic vary widely by place.'}];
+const ETQ=[
+ {id:'bow',c:'jp',k:'礼',n:'Bowing',d:'Bowing is a familiar greeting and a way to show respect; its depth can change with the situation and relationship.'},
+ {id:'quiet',c:'jp',k:'静',n:'Quiet on public transport',d:'Quiet behaviour is often expected on trains and buses — many people keep phones on silent and avoid calls.'},
+ {id:'queue',c:'jp',k:'列',n:'Queueing',d:'Orderly queues are common at platforms, shops and bus stops, and are seen as fairness to others.'},
+ {id:'space',c:'jp',k:'譲',n:'Consideration for shared spaces',d:'Keeping shared spaces tidy and calm is valued — a way of considering everyone who uses them.'},
+ {id:'namaste',c:'in',k:'नमस्ते',n:'Namaste & other greetings',d:'Greetings may include namaste with palms together, handshakes, or many other local and community customs.'},
+ {id:'hosp',c:'in',k:'अतिथि',n:'Hospitality',d:'Hospitality to guests is important in many homes — the Sanskrit saying "atithi devo bhava" means "the guest is like a god".'},
+ {id:'tea',c:'in',k:'चाय',n:'Offering food or tea',d:'Offering tea, snacks or a meal to visitors is a common gesture of welcome in many households.'},
+ {id:'region',c:'in',k:'विविध',n:'Regional communication customs',d:'Communication styles and public etiquette vary greatly by region; language, age and setting shape what feels polite.'}];
+const SCN=[
+ {c:'jp',q:'You are on a crowded commuter train in Tokyo and your phone starts ringing.',o:['Answer it and talk normally — it\'s a short call.','Silence it and reply by message, or call back once you\'re off the train.','Put it on speaker so the caller can hear you over the noise.'],a:1,x:'Quiet behaviour is often expected on public transport in Japan. Many people keep phones on silent and return calls later.'},
+ {c:'in',q:'You visit a friend\'s family home in India and their parents offer you tea.',o:['Accept with thanks — or decline politely and warmly if you can\'t.','Refuse firmly so you don\'t put them to any trouble.','Ask if you can make it yourself instead.'],a:0,x:'Offering tea or food is a common act of hospitality. Accepting is appreciated; a polite, warm decline is fine too. Customs vary between families and regions.'},
+ {c:'both',q:'You arrive at a home — in Japan or in India — and notice shoes lined up by the door.',o:['Keep your shoes on; you are only a guest.','Take your shoes off and follow what your hosts do.','Ask the host to bring you slippers before entering.'],a:1,x:'Removing shoes before entering is common in many homes in both countries. Following your hosts\' lead is always a safe choice.'},
+ {c:'jp',q:'You are introduced to a friend\'s grandparents in Japan for the first time.',o:['Give a slight bow while greeting them.','Hug them, since they are family of a friend.','Wait silently until they speak first.'],a:0,x:'Bowing is a familiar greeting and a way to show respect. A slight bow with a greeting is a considerate choice when meeting someone new.'},
+ {c:'in',q:'At a family celebration in India, you are introduced to several elders.',o:['Greet everyone with the same casual wave.','Say namaste or follow how others greet the elders.','Avoid greeting them so you don\'t get it wrong.'],a:1,x:'Greetings vary by region and family — namaste, handshakes or other customs. Watching and following how others greet elders shows respect.'}];
+const FEST=[
+ {id:'shogatsu',c:'jp',n:'New Year',o:'正月',r:'Shōgatsu',s:'winter',w:'January · Japan',d:'One of the most important holidays of the year: families gather, many visit a shrine or temple for the first time in the new year (hatsumōde), send greeting cards and share special New Year foods.'},
+ {id:'pongal',c:'in',n:'Pongal',o:'पोंगल',r:'Poṅgal',s:'winter',w:'Mid-January · India',d:'A harvest festival celebrated especially in Tamil Nadu, named after a dish of rice boiled with milk and jaggery. Families give thanks to the sun, to nature and to farm animals.'},
+ {id:'holi',c:'in',n:'Holi',o:'होली',r:'Holī',s:'spring',w:'February–March · India',d:'A spring festival of colours. People throw coloured powder and water, share sweets and celebrate together; it is often linked to the triumph of good over evil.'},
+ {id:'hanami',c:'jp',n:'Cherry-blossom viewing',o:'花見',r:'Hanami',s:'spring',w:'March–April · Japan',d:'Friends, families and colleagues gather under blooming cherry trees for picnics and walks. Blossom forecasts follow the bloom as it moves across the country.',pic:13},
+ {id:'natsu',c:'jp',n:'Summer festivals',o:'夏祭り',r:'Natsu matsuri',s:'summer',w:'July–August · Japan',d:'Neighbourhood summer festivals bring food stalls, Bon dances, yukata, portable shrines and fireworks displays.'},
+ {id:'durga',c:'in',n:'Durga Puja',o:'दुर्गा पूजा',r:'Durgā Pūjā',s:'autumn',w:'September–October · India',d:'Celebrated with special grandeur in West Bengal: crafted pandals house images of the goddess Durga, with music, food and cultural programmes over several days.'},
+ {id:'diwali',c:'in',n:'Diwali',o:'दीवाली',r:'Dīwālī',s:'autumn',w:'October–November · India',d:'The festival of lights. Homes are lit with diyas and lamps, families share sweets, draw rangoli and celebrate across many communities.'},
+ {id:'eid',c:'in',n:'Eid',o:'ईद',r:'Īd',s:'lunar',w:'Moves each year · India',d:'Eid al-Fitr marks the end of Ramadan, and Eid al-Adha follows later in the year. Families pray, visit relatives and share meals and sweets. Dates follow the lunar calendar, so they shift each year.'}];
+const LEIS=[['Sports','スポーツ'],['Films','映画'],['Gaming','ゲーム'],['Shopping','買い物'],['Cafés','カフェ'],['Family gatherings','家族の集まり'],['Parks','公園'],['Time outdoors','外で過ごす']];
+const MOD={
+ modern:{jp:[['konbini','コンビニ','Convenience stores','Convenience stores are part of daily life in many urban areas — for food, bills, parcels and more.'],['vending','自販機','Vending machines','Vending machines for drinks and snacks are a familiar sight on streets and in stations.'],['cashless','キャッシュレス','Cashless services','Cashless payments with cards, phones and transit IC cards are widely used in many cities.'],['infra','新幹線','High-speed rail & infrastructure','High-speed rail and advanced public infrastructure connect many major cities.']],
+   in:[['upi','डिजिटल','Digital payments','Digital payments, including phone-based UPI apps, have grown rapidly and are used from big stores to small stalls.'],['online','ऑनलाइन','Online services','Online services for shopping, food delivery, travel and government services have expanded quickly.'],['tech','टेक हब','Technology hubs','Large technology hubs are home to major companies and start-ups.']]},
+ trad:{jp:[['crafts','工芸','Traditional crafts','Traditional crafts — ceramics, textiles, lacquerware and more — remain important.'],['matsuri','祭り','Local festivals','Local festivals keep neighbourhood and seasonal traditions alive.'],['shops','商店街','Neighbourhood shops','Small neighbourhood shops and shopping streets remain part of local life.']],
+   in:[['bazaar','बाज़ार','Local markets & small businesses','Local markets and small businesses sit alongside digital services — often using them too.'],['villages','गाँव','Villages and smaller towns','Large technology hubs coexist with villages and smaller towns.'],['diversity','विविधता','Regional diversity','Languages, food, clothing and architecture reflect extraordinary regional diversity.']]}};
+const CATS=[
+ {id:'home',n:'Home life',jpk:'住まい',jp:['Compact city living is common','Efficient use of space','Shoes are commonly removed at the entrance'],in:['A wide range: apartments to multi-generational homes','Removing footwear is common in many homes','Household customs vary by region'],s:'Living independently, with parents or in extended families can be found in both countries.',sj:'Compact city living is common',si:'Wide range: apartments to family homes'},
+ {id:'food',n:'Food',jpk:'食',jp:['Rice, noodles, fish and vegetables','Soups and fermented foods are common','Regional and seasonal'],in:['Rice, wheat breads, lentils and vegetables','Spices and regional curries','Strong regional variety'],s:'Both have vegetarian and non-vegetarian traditions, and meals are social occasions.',sj:'Rice, noodles, fish, vegetables',si:'Rice, breads, lentils, regional dishes'},
+ {id:'transport',n:'Transportation',jpk:'交通',jp:['Extensive rail and metro networks in major cities','Strong emphasis on timetables','High-speed rail links many major cities'],in:['Trains, metro systems and buses','Auto-rickshaws, two-wheelers and cars','Choices depend on city and distance'],s:'The best choice depends on the city, distance, cost and local infrastructure.',sj:'Rail and metro are prominent',si:'Trains, metro, buses, autos and more'},
+ {id:'education',n:'Education',jpk:'教育',jp:['Group responsibility and punctuality','Shared school duties'],in:['Diverse pathways across boards, states and institutions','Wide variety of schools and institutions'],s:'Education is valued in both; calendars and routines vary by institution.',sj:'Group responsibility, shared duties',si:'Diverse boards, states and institutions'},
+ {id:'work',n:'Work',jpk:'仕事',jp:['Coordination and team consensus','Expectations vary by industry'],in:['Formal offices, start-ups, family businesses and informal work','Expectations vary by industry and city'],s:'Work hours and workplace expectations vary by institution and industry.',sj:'Coordination and team consensus',si:'Offices, start-ups, family businesses'},
+ {id:'social',n:'Social customs',jpk:'礼儀',jp:['Bowing as greeting and respect','Quiet behaviour on public transport','Queueing and consideration for shared spaces'],in:['Namaste, handshakes and local greetings','Hospitality — offering food or tea','Communication styles vary by region'],s:'Politeness is shaped by age, setting, relationship and local tradition.',sj:'Bowing, quiet public etiquette',si:'Many greetings; strong regional variety'},
+ {id:'festivals',n:'Festivals',jpk:'祭り',jp:['Cherry-blossom viewing','Summer festivals','New Year traditions'],in:['Diwali, Eid, Holi, Pongal, Durga Puja','Many regional celebrations'],s:'Celebrations bring people together; modern leisure interests overlap.',sj:'Seasonal and local festivals',si:'Many religious and regional festivals'},
+ {id:'tech',n:'Technology',jpk:'技術',jp:['Convenience stores, vending machines, cashless services','High-speed rail and advanced infrastructure','Traditional crafts and neighbourhood shops remain important'],in:['Digital payments and online services grew rapidly','Technology hubs alongside villages and towns','Local markets and small businesses remain important'],s:'Neither country has a single lifestyle: urban and rural experiences can be very different.',sj:'Cashless services, rail, convenience stores',si:'Digital payments, tech hubs, local markets'}];
+const QUIZ=[
+ {q:'According to the exhibition, what often shapes daily life in many Japanese cities?',o:['Punctual public systems and carefully coordinated routines','A complete absence of tradition','Life organised entirely around rural farming','Very little attention to shared spaces'],a:0,x:'Daily life in Japan is often shaped by punctual public systems and coordinated routines — while traditions coexist with modern urban life.'},
+ {q:'Which statement best describes daily life across India?',o:['It is the same in every state','It can feel highly varied across regions, languages and communities','It is entirely rural','It has no connection to tradition'],a:1,x:'India\'s daily life varies greatly across regions, languages and communities, with tradition and rapid modern change side by side.'},
+ {q:'What is true about footwear customs at home?',o:['Only Japanese homes ask guests to remove shoes','Shoes are never removed in Indian homes','Removing shoes is common in many homes in both countries','Shoes must always be worn indoors in both'],a:2,x:'Shoes are commonly removed in many Japanese homes, and — though customs vary — removing footwear is also common in many Indian homes.'},
+ {q:'Which family arrangements can be found in both countries?',o:['Only extended-family households','Only people living alone','Living independently, with parents or in extended-family households','Only multi-generational houses'],a:2,x:'Family arrangements vary in both countries: living independently, with parents or in extended-family households can all be found.'},
+ {q:'Which group of foods is listed as widely enjoyed in India?',o:['Only rice','Rice, wheat breads, lentils, vegetables, spices and regional curries','Only meat dishes','Fish, noodles and fermented foods only'],a:1,x:'Rice, wheat breads, lentils, vegetables, spices and regional curries are widely enjoyed — with strong regional variety.'},
+ {q:'Which statement about vegetarian food is accurate?',o:['Only India has vegetarian traditions','Only Japan has vegetarian traditions','Both countries have vegetarian and non-vegetarian traditions','Neither country has vegetarian traditions'],a:2,x:'Both countries have vegetarian and non-vegetarian traditions; diet depends on family, region, religion and personal choice.'},
+ {q:'School routines in Japan often emphasize…',o:['Group responsibility, punctuality and shared duties','No fixed schedules','Individual work only','Avoiding all shared tasks'],a:0,x:'Japanese school routines often emphasize group responsibility, punctuality and shared duties.'},
+ {q:'How do people in India typically get around?',o:['Almost only by high-speed rail','A broad mix: trains, metro, buses, auto-rickshaws, two-wheelers and cars','Only by car','Only on foot'],a:1,x:'India uses a broad mix of transport. The best choice depends on the city, distance, cost and local infrastructure.'},
+ {q:'Which of these is a seasonal event mentioned for Japan?',o:['Pongal','Durga Puja','Cherry-blossom viewing (hanami)','Holi'],a:2,x:'Cherry-blossom viewing is a seasonal event in Japan. Pongal, Durga Puja and Holi are among India\'s many festivals.'},
+ {q:'What is the main message of the comparison?',o:['One country\'s lifestyle is better','Lifestyles vary, but both share values such as education, family, food and community','Everyone in each country lives the same way','The two cultures have nothing in common'],a:1,x:'Japan and India may live differently, but both show how culture, community and change shape everyday life.'}];
+
+/* ---------- ILLUSTRATIONS ---------- */
+function veh(id){
+ const W='var(--paper)',I='var(--ink)',R='#B82E35',S='#C9782B';
+ const wh=(x)=>`<circle cx="${x}" cy="106" r="7" fill="${I}"/>`;
+ const win=(x0,x1,y,w,h,g)=>{let s='';for(let x=x0;x<x1;x+=g)s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${I}" opacity=".85"/>`;return s};
+ let v='';
+ if(id==='shinkansen')v=`<path d="M20 100 H226 C268 100 300 92 312 80 C292 62 254 56 212 56 H20Z" fill="${W}" stroke="${I}" stroke-width="2.5"/><path d="M20 84 H300" stroke="${R}" stroke-width="5"/><path d="M228 62 C252 62 272 66 288 74 L262 74 C252 68 240 66 228 66Z" fill="${I}"/>${win(32,210,64,12,9,20)}${wh(50)+wh(80)+wh(170)+wh(200)}`;
+ else if(id==='rail'||id==='metro-jp'||id==='trains'||id==='metro-in'){
+  const col=id==='trains'||id==='metro-in'?S:R,round=id.startsWith('metro');
+  v=`<rect x="14" y="50" width="${round?270:292}" height="52" rx="${round?16:4}" fill="${W}" stroke="${I}" stroke-width="2.5"/><rect x="14" y="84" width="${round?270:292}" height="6" fill="${col}"/>${win(30,round?270:296,60,16,14,26)}<rect x="${round?150:160}" y="58" width="16" height="40" fill="none" stroke="${I}" stroke-width="2"/>${id==='rail'?`<path d="M120 50 L136 34 L152 50 M128 34 H146" stroke="${I}" stroke-width="2" fill="none"/>`:''}${id==='trains'?`<path d="M14 50 H306" stroke="${I}" stroke-width="5"/>`:''}${wh(48)+wh(76)+wh(round?230:244)+wh(round?258:272)}`}
+ else if(id==='bus')v=`<rect x="36" y="40" width="248" height="62" rx="10" fill="${W}" stroke="${I}" stroke-width="2.5"/><rect x="36" y="80" width="248" height="6" fill="${S}"/>${win(52,236,50,26,20,34)}<rect x="250" y="50" width="22" height="46" fill="none" stroke="${I}" stroke-width="2"/><circle cx="82" cy="104" r="12" fill="${I}"/><circle cx="234" cy="104" r="12" fill="${I}"/>`;
+ else if(id==='auto')v=`<path d="M76 98 V62 Q76 36 118 36 H196 Q224 36 230 62 L238 98Z" fill="${S}" stroke="${I}" stroke-width="2.5"/><path d="M76 66 H230" stroke="${I}" stroke-width="2"/><path d="M190 42 L226 66 H190Z" fill="${W}" stroke="${I}" stroke-width="2"/><rect x="100" y="46" width="70" height="20" fill="${I}" opacity=".15"/><path d="M236 70 L262 96" stroke="${I}" stroke-width="3"/><circle cx="104" cy="104" r="11" fill="${I}"/><circle cx="252" cy="104" r="11" fill="${I}"/>`;
+ else if(id==='two')v=`<circle cx="96" cy="100" r="18" fill="none" stroke="${I}" stroke-width="5"/><circle cx="226" cy="100" r="18" fill="none" stroke="${I}" stroke-width="5"/><path d="M96 100 C110 70 140 74 170 76 H196 L214 50 M204 50 H226 M214 50 L226 100" stroke="${I}" stroke-width="4" fill="none"/><path d="M118 72 C126 60 150 58 172 62 L170 78 H120Z" fill="${S}" stroke="${I}" stroke-width="2"/><rect x="122" y="56" width="42" height="8" rx="4" fill="${I}"/>`;
+ else if(id==='car')v=`<path d="M48 100 V80 Q50 70 66 68 L104 44 H196 Q214 44 228 60 L262 68 Q278 72 278 86 V100Z" fill="${W}" stroke="${I}" stroke-width="2.5"/><path d="M112 50 H150 V68 H86Z M158 50 H192 Q204 50 214 66 H158Z" fill="${I}" opacity=".85"/><path d="M48 84 H278" stroke="${S}" stroke-width="4"/><circle cx="96" cy="104" r="13" fill="${I}"/><circle cx="234" cy="104" r="13" fill="${I}"/>`;
+ return `<svg viewBox="0 0 320 150" role="img" aria-label="Illustration of ${esc((STN.find(s=>s.id===id)||{}).n||id)}"><path class="trk" d="M0 124 H320"/><path d="M0 120 H320" stroke="var(--ink)" stroke-width="1.5"/><g class="v">${v}</g></svg>`;
+}
+function art(id,u){
+ const R='#B82E35',S='#C9782B',P='#D8B6AC',K='#20201E',G='#E2B54A',T='#B5653A',N='#5F6B43',C='#F5F0E8';
+ let b='',bg='#F1ECE4';
+ const dots=(n,f)=>{let s='';for(let i=0;i<n;i++)s+=f(i);return s};
+ switch(id){
+  case 'shogatsu':b=`<circle cx="150" cy="250" r="78" fill="${R}"/><rect y="250" width="300" height="150" fill="#E5DCCD"/>${dots(5,i=>`<path d="M0 ${280+i*24} Q75 ${270+i*24} 150 ${280+i*24} T300 ${280+i*24}" stroke="${K}" stroke-opacity=".18" fill="none"/>`)}<g fill="${K}"><rect x="104" y="170" width="10" height="150"/><rect x="186" y="170" width="10" height="150"/><path d="M76 160 Q150 148 224 160 L226 150 Q150 136 74 150Z"/><rect x="92" y="178" width="116" height="8"/></g><g fill="${N}">${[[40,300],[262,310]].map(([x,y])=>`<path d="M${x} ${y-90} L${x-26} ${y-40} H${x+26}Z M${x} ${y-60} L${x-32} ${y} H${x+32}Z"/><rect x="${x-3}" y="${y}" width="6" height="22" fill="${K}"/>`).join('')}</g>`;break;
+  case 'pongal':bg='#F4E9DA';b=`<circle cx="220" cy="92" r="40" fill="${S}"/>${dots(12,i=>{const a=i*Math.PI/6;return `<path d="M${220+52*Math.cos(a)} ${92+52*Math.sin(a)} L${220+66*Math.cos(a)} ${92+66*Math.sin(a)}" stroke="${S}" stroke-width="3"/>`})}<rect y="320" width="300" height="80" fill="#E8D9C3"/>${dots(9,i=>`<circle cx="${30+i*30}" cy="360" r="3" fill="${R}"/>`)}<g stroke="${N}" stroke-width="7" fill="none"><path d="M54 330 V120"/><path d="M252 330 V150"/></g>${dots(7,i=>`<path d="M47 ${300-i*28} H61 M245 ${300-i*26} H259" stroke="${C}" stroke-width="2"/>`)}<path d="M54 120 Q30 100 20 70 M54 130 Q80 100 96 84 M252 150 Q276 130 284 104" stroke="${N}" stroke-width="4" fill="none"/><path d="M96 300 C82 252 102 210 150 210 C198 210 218 252 204 300 C194 334 106 334 96 300Z" fill="${T}"/><path d="M110 236 H190" stroke="${C}" stroke-width="3" stroke-dasharray="6 6"/><ellipse cx="150" cy="208" rx="48" ry="10" fill="#8E4A28"/><g fill="#FBF6EC"><circle cx="128" cy="198" r="16"/><circle cx="150" cy="190" r="20"/><circle cx="174" cy="198" r="15"/><path d="M106 206 C104 222 112 226 114 214 Z M188 206 C194 226 200 222 196 208Z"/></g>`;break;
+  case 'holi':bg='#F6EFE6';b=`<defs><filter id="hb${u}"><feGaussianBlur stdDeviation="14"/></filter></defs><g filter="url(#hb${u})" opacity=".9"><circle cx="90" cy="120" r="70" fill="${R}"/><circle cx="210" cy="150" r="76" fill="${S}"/><circle cx="120" cy="250" r="70" fill="${P}"/><circle cx="220" cy="290" r="60" fill="${G}"/><circle cx="70" cy="320" r="50" fill="${N}" opacity=".7"/></g>${dots(40,i=>`<circle cx="${(i*67)%300}" cy="${(i*131)%400}" r="${1+i%3}" fill="${[R,S,G,P][i%4]}"/>`)}`;break;
+  case 'hanami':bg='#F3E8E3';b=`<rect y="300" width="300" height="100" fill="#E9DED2"/><path d="M150 310 C146 250 150 210 140 170 M146 230 C120 200 96 186 70 180 M148 210 C176 180 200 170 230 166" stroke="${K}" stroke-width="10" fill="none" stroke-linecap="round"/>${dots(46,i=>`<circle cx="${50+((i*53)%210)}" cy="${60+((i*37)%140)}" r="${16+(i%4)*5}" fill="${i%3?P:'#E9CFC7'}" opacity=".85"/>`)}<path d="M70 350 L230 350 L250 380 L50 380Z" fill="${R}"/><path d="M90 350 L80 380 M130 350 L126 380 M170 350 L174 380 M210 350 L220 380" stroke="${C}" stroke-width="2"/>${dots(14,i=>`<ellipse cx="${(i*41)%300}" cy="${220+(i*29)%160}" rx="4" ry="3" fill="${P}"/>`)}`;break;
+  case 'natsu':bg='#22201E';b=`${[[90,96,S],[214,132,P],[160,60,G]].map(([x,y,c])=>dots(16,i=>{const a=i*Math.PI/8;return `<path d="M${x+10*Math.cos(a)} ${y+10*Math.sin(a)} L${x+44*Math.cos(a)} ${y+44*Math.sin(a)}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`})).join('')}<path d="M-10 214 Q150 262 310 214" stroke="${C}" stroke-opacity=".5" fill="none"/>${[40,95,150,205,260].map((x,i)=>{const y=226+Math.sin(i/4*Math.PI)*22;return `<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y}" stroke="${C}" stroke-opacity=".5"/><ellipse cx="${x}" cy="${y+22}" rx="18" ry="24" fill="${R}"/><path d="M${x-17} ${y+14} H${x+17} M${x-18} ${y+22} H${x+18} M${x-17} ${y+30} H${x+17}" stroke="#8E1F25"/><rect x="${x-9}" y="${y-2}" width="18" height="4" fill="${K}"/><rect x="${x-9}" y="${y+44}" width="18" height="4" fill="${K}"/>`}).join('')}<rect y="330" width="300" height="70" fill="#2E2B27"/><path d="M30 330 L60 300 H160 L190 330Z" fill="${R}" opacity=".8"/>`;break;
+  case 'durga':bg='#F2E6D6';b=`<rect y="330" width="300" height="70" fill="#E3D2BA"/><path d="M40 330 V170 Q40 70 150 56 Q260 70 260 170 V330Z" fill="${R}"/><path d="M76 330 V186 Q76 110 150 98 Q224 110 224 186 V330Z" fill="#F7EBDA"/>${dots(11,i=>{const a=Math.PI+i*Math.PI/10;return `<circle cx="${150+122*Math.cos(a)}" cy="${170+112*Math.sin(a)}" r="8" fill="${S}"/>`})}${dots(8,i=>`<circle cx="58" cy="${190+i*18}" r="5" fill="${G}"/><circle cx="242" cy="${190+i*18}" r="5" fill="${G}"/>`)}<circle cx="150" cy="200" r="46" fill="${G}" opacity=".55"/><path d="M128 300 Q150 220 172 300Z" fill="${R}" opacity=".7"/><path d="M110 330 H190 V312 H110Z" fill="${T}"/>`;break;
+  case 'diwali':bg='#1F1C1A';b=`${dots(30,i=>`<circle cx="${(i*79)%300}" cy="${(i*47)%200}" r="${i%3?1:1.8}" fill="${C}" opacity=".6"/>`)}<g transform="translate(150 320)">${[64,46,28].map((r,j)=>dots(12,i=>{const a=i*Math.PI/6+j*.26;return `<ellipse cx="${r*Math.cos(a)}" cy="${r*.42*Math.sin(a)}" rx="${12-j*3}" ry="${5-j}" transform="rotate(${a*57.3} ${r*Math.cos(a)} ${r*.42*Math.sin(a)})" fill="${[R,S,P][j]}"/>`})).join('')}<circle r="8" fill="${G}"/></g>${[40,95,150,205,260].map(x=>`<ellipse cx="${x}" cy="226" rx="30" ry="22" fill="${G}" opacity=".16"/><path d="M${x-20} 236 Q${x} 254 ${x+20} 236 Z" fill="${T}"/><path d="M${x} 232 C${x-6} 222 ${x-2} 214 ${x} 206 C${x+2} 214 ${x+6} 222 ${x} 232Z" fill="${G}"/>`).join('')}`;break;
+  case 'eid':bg='#1E1D1B';b=`<circle cx="196" cy="96" r="46" fill="#EDE3CF"/><circle cx="216" cy="84" r="42" fill="${bg}"/><path d="M118 70 l5 12 13 1 -10 8 3 13 -11-7 -11 7 3-13 -10-8 13-1z" fill="${G}"/>${[50,90,250].map((x,i)=>`<line x1="${x}" y1="0" x2="${x}" y2="${70+i*30}" stroke="${G}" stroke-opacity=".6"/><path d="M${x} ${70+i*30} l14 18 v26 l-14 16 -14-16 v-26z" fill="none" stroke="${G}" stroke-width="2"/><circle cx="${x}" cy="${104+i*30}" r="5" fill="${G}"/>`).join('')}<path d="M70 400 V320 Q70 250 150 232 Q230 250 230 320 V400Z" fill="#2E2B27"/><rect x="34" y="260" width="16" height="140" fill="#2E2B27"/><rect x="250" y="260" width="16" height="140" fill="#2E2B27"/><circle cx="42" cy="256" r="10" fill="#2E2B27"/><circle cx="258" cy="256" r="10" fill="#2E2B27"/>${dots(4,i=>`<rect x="${112+i*22}" y="330" width="10" height="20" rx="5" fill="${G}" opacity=".7"/>`)}`;break;
+ }
+ return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="${bg}"/>${b}</svg>`;
+}
+
+/* ---------- TOPICS (search + bookmarks) ---------- */
+const TOP=[];
+const addT=(id,t,sec,c,txt,act,jp='')=>TOP.push({id,t,sec,c,txt,act,jp});
+[['sec-everyday','Everyday lifestyle','everyday','both','Big picture: punctual routines, shared spaces, diversity, family networks, tradition and modernity, shared values'],
+ ['sec-home','Home life','home-life','both','Compact homes, multi-generational houses, footwear, shoes, family arrangements, shoji'],
+ ['sec-food','Food culture','food','both','Rice, noodles, fish, soups, lentils, breads, curries, spices, vegetarian'],
+ ['sec-work','Education and work','work','both','School routines, group responsibility, boards, start-ups, family businesses, offices'],
+ ['sec-transport','Transportation','transport','both','Shinkansen, rail, metro, buses, auto-rickshaws, two-wheelers, cars'],
+ ['sec-etiquette','Social etiquette','etiquette','both','Bowing, queueing, quiet transport, namaste, hospitality, tea, what would you do'],
+ ['sec-festivals','Festivals and leisure','festivals','both','Hanami, summer festivals, New Year, Diwali, Holi, Eid, Pongal, Durga Puja, leisure'],
+ ['sec-modern','Modern life','modern','both','Convenience stores, vending machines, cashless, digital payments, tech hubs, crafts, markets'],
+ ['sec-compare','Comparison dashboard','compare','both','Compare categories side by side, table, print summary']].forEach(([id,t,sec,c,txt])=>addT(id,t,sec,c,txt,null));
+VALUES.forEach(v=>addT('v-'+v.id,'Shared value: '+v.t,'everyday','both',v.d,()=>openValue(v.id),v.k));
+HOTS.forEach(h=>addT('h-'+h.id,h.t,'home-life',h.c,h.d,()=>openHot(h.id)));
+FOOD.forEach(f=>addT('f-'+f.id,f.n+(f.c==='jp'?' (Japan)':f.c==='in'?' (India)':' (both)'),'food',f.c,f.d,()=>pickFood(f.id),f.o));
+addT('ew-edu','Education','work','both',EDU.edu.jp.p.concat(EDU.edu.in.p).join(' '),()=>setEW('edu'));
+addT('ew-work','Work','work','both',EDU.work.jp.p.concat(EDU.work.in.p).join(' '),()=>setEW('work'));
+STN.forEach(s=>addT('t-'+s.id,s.n+(s.c==='jp'?' (Japan)':' (India)'),'transport',s.c,s.d,()=>pickStn(s.id),s.o));
+ETQ.forEach(e=>addT('e-'+e.id,e.n,'etiquette',e.c,e.d,()=>openEtq(e.id),e.k));
+FEST.forEach(f=>addT('fe-'+f.id,f.n+' — '+f.r,'festivals',f.c,f.d+' '+f.w,()=>openFest(f.id),f.o));
+['modern','trad'].forEach(m=>['jp','in'].forEach(c=>MOD[m][c].forEach(x=>addT('m-'+x[0],x[2],'modern',c,x[3],()=>openMod(m,x[0]),x[1]))));
+CATS.forEach(k=>addT('c-'+k.id,'Compare: '+k.n,'compare','both',k.jp.concat(k.in,[k.s]).join(' '),()=>setCat(k.id),k.jpk));
+const T=id=>TOP.find(t=>t.id===id);
+let marks=new Set(store.get('marks',[]).filter(id=>T(id)));
+
+/* ---------- RENDER: 01 values ---------- */
+$('#sv').innerHTML=VALUES.map(v=>`<button data-v="${v.id}" aria-expanded="false"><span class="k" lang="ja">${v.k}</span><b>${v.t}</b></button>`).join('');
+function openValue(id){const v=VALUES.find(x=>x.id===id);$$('#sv button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.v===id));$('#svd').innerHTML=esc(v.d)+' '+bmBtn('v-'+id);syncBm()}
+$('#sv').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)openValue(b.dataset.v)});
+
+/* ---------- 02 home compare ---------- */
+const cmp=$('#cmp'),cmpR=$('#cmpR');
+$('#hsWrap').innerHTML=HOTS.map((h,i)=>`<button class="hs ${h.c==='in'?'in':''}" data-h="${h.id}" style="left:${h.x}%;top:${h.y}%" aria-pressed="false" aria-label="${esc(h.t)} (${h.c==='jp'?'Japan':'India'})">${i+1}</button>`).join('');
+function setCmp(x){cmp.style.setProperty('--x',x+'%');$$('.hs').forEach(b=>{const h=HOTS.find(z=>z.id===b.dataset.h);const vis=h.c==='jp'?h.x<x-3:h.x>x+3;b.style.visibility=vis?'visible':'hidden'})}
+cmpR.addEventListener('input',()=>setCmp(+cmpR.value));setCmp(50);
+function openHot(id){const h=HOTS.find(z=>z.id===id);const p=$('#hsp');
+ if(h.c==='jp'&&+cmpR.value<h.x+8){cmpR.value=Math.min(85,h.x+20);setCmp(+cmpR.value)}
+ if(h.c==='in'&&+cmpR.value>h.x-8){cmpR.value=Math.max(15,h.x-20);setCmp(+cmpR.value)}
+ p.className='hsp'+(h.c==='in'?' in':'');p.innerHTML=`<span class="flag ${h.c==='in'?'in':''}"><i></i>${h.c==='jp'?'Japan <small lang="ja">日本</small>':'India <small lang="hi">भारत</small>'}</span><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p><div style="margin-top:12px">${bmBtn('h-'+id)}</div>`;
+ $$('.hs').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===id));syncBm();if(PHONE&&booted)p.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}
+$('#hsWrap').addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)openHot(b.dataset.h)});
+// pointer drag directly on image for smoother feel
+let drag=false;cmp.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;drag=true});addEventListener('pointerup',()=>drag=false);
+cmp.addEventListener('pointermove',e=>{if(!drag)return;const r=cmp.getBoundingClientRect();const x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));cmpR.value=x;setCmp(x)});
+
+/* ---------- 03 food ---------- */
+const FT={jp:{h:'定食',s:'Japan · teishoku (set meal)',l:'ja'},both:{h:'共に · साथ',s:'Shared table',l:'ja'},in:{h:'थाली',s:'India · thali (plate)',l:'hi'}};
+$('#mcols').innerHTML=['jp','both','in'].map(c=>`<div class="mcol" data-col="${c}" data-c="${c}"><h3><span lang="${FT[c].l}">${FT[c].h}</span><small>${FT[c].s}</small></h3>${FOOD.filter(f=>f.c===c).map(f=>`<button class="mi" data-food="${f.id}" aria-pressed="false"><span class="n">${f.n}</span><span class="lead"></span><span class="o" lang="${c==='jp'?'ja':c==='in'?'hi':''}">${f.o}</span></button>`).join('')}</div>`).join('');
+function pickFood(id,silent){const f=FOOD.find(x=>x.id===id);$$('.mi').forEach(b=>b.setAttribute('aria-pressed',b.dataset.food===id));
+ const pic=f.c==='jp'?`<figure class="ph rvi in">${img(7,'A Japanese set meal: rice, miso soup, grilled salmon and small side dishes on a tray')}</figure>`:f.c==='in'?`<figure class="ph rvi in">${img(8,'An Indian thali with rotis, rice and several small bowls of curries and dal')}</figure>`:`<div class="ph two">${img(7,'A Japanese set meal')}${img(8,'An Indian thali')}</div>`;
+ $('#fpanel').innerHTML=`${pic}<span class="flag ${f.c==='in'?'in':f.c==='both'?'both':''}" style="margin-top:16px"><i></i>${f.c==='jp'?'Japan':f.c==='in'?'India':'Both countries'}</span><h3>${f.n}</h3><p class="o ${f.c==='in'?'dev':''}">${f.o} <span style="font:italic 400 16px var(--serif);color:var(--ink2)">${f.r}</span></p><p>${esc(f.d)}</p><div class="row"><span class="cap">Photographs from the presentation</span>${bmBtn('f-'+id)}</div>`;
+ hydrateImgs($('#fpanel'));syncBm();if(PHONE&&booted&&!silent)sheetFrom($('#fpanel'),f.n)}
+function foodFilter(v){$$('[data-ff]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ff===v));$$('.mcol').forEach(c=>c.hidden=!(v==='all'||c.dataset.col===v));
+ const cur=FOOD.find(f=>f.id===($('.mi[aria-pressed=true]')||{}).dataset?.food);if(v!=='all'&&cur&&cur.c!==v)pickFood(FOOD.find(f=>f.c===v).id,1)}
+$('#mcols').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(b)pickFood(b.dataset.food)});
+$$('[data-ff]').forEach(b=>b.addEventListener('click',()=>foodFilter(b.dataset.ff)));
+pickFood('rice-both',1);
+
+/* ---------- 04 edu/work ---------- */
+let ew='edu';
+function setEW(m){ew=m;$$('[data-ew]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ew===m));const p=$('#magp'),d=EDU[m];
+ const draw=()=>{p.innerHTML=`<div data-c="jp"><span class="flag"><i></i>Japan <small>日本</small></span><figure class="ph">${img(9,'Students in uniform sitting at desks in a Japanese classroom')}</figure><h3>${d.jp.t}</h3><ul class="dash">${d.jp.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><span class="div" aria-hidden="true"></span><div class="in-c" data-c="in"><span class="flag in"><i></i>India <small lang="hi">भारत</small></span><figure class="ph">${img(10,'Colleagues working at computers in an Indian office')}</figure><h3>${d.in.t}</h3><ul class="dash">${d.in.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><span class="div" aria-hidden="true"></span><div class="mside" data-c="both"><p class="vert" lang="ja">${m==='edu'?'学び':'仕事'}</p><span class="flag both"><i></i>Shared</span><p style="margin-top:16px">${esc(d.s)}</p>${bmBtn('ew-'+m)}<p class="cap" style="margin-top:20px">Photographs from the presentation.</p></div>`;hydrateImgs(p);syncBm();p.classList.remove('out')};
+ if(RM||!p.innerHTML){draw();return}p.classList.add('out');setTimeout(draw,300)}
+$$('[data-ew]').forEach(b=>b.addEventListener('click',()=>setEW(b.dataset.ew)));
+$('.toggle').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=ew==='edu'?'work':'edu';setEW(n);$(`[data-ew=${n}]`).focus();e.preventDefault()}});
+setEW('edu');
+
+/* ---------- 05 transport ---------- */
+$('#rmap').innerHTML=['jp','in'].map(c=>`<div class="line ${c==='in'?'in-line':''}" data-c="${c}"><span class="flag ${c==='in'?'in':''}"><i></i>${c==='jp'?'Japan line <small>日本</small>':'India line <small lang="hi">भारत</small>'}</span><div class="stops">${STN.filter(s=>s.c===c).map(s=>`<button class="st" data-st="${s.id}" aria-pressed="false"><i></i><span>${s.n}<br><small lang="${c==='jp'?'ja':'hi'}">${s.o}</small></span></button>`).join('')}</div></div>`).join('');
+function pickStn(id){const s=STN.find(x=>x.id===id);$$('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===id));
+ $('#tpanel').innerHTML=`<div class="veh">${veh(id)}</div><div><span class="flag ${s.c==='in'?'in':''}"><i></i>${s.c==='jp'?'Japan':'India'} · station ${STN.filter(x=>x.c===s.c).indexOf(s)+1}</span><h3>${s.n} <span lang="${s.c==='jp'?'ja':'hi'}" style="font-size:20px;color:var(--ink2)">${s.o}</span></h3><p>${esc(s.d)}</p>${bmBtn('t-'+id)}${s.pic?`<div class="tpics"><figure class="ph">${img(s.pic,s.c==='jp'?'A white Shinkansen bullet train at a station platform':'Passengers boarding a long-distance train in India')}</figure><p class="cap" style="margin:0;align-self:end">Photograph from the presentation.</p></div>`:''}</div>`;hydrateImgs($('#tpanel'));syncBm();if(PHONE&&booted)$('#tpanel').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}
+$('#rmap').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)pickStn(b.dataset.st)});
+pickStn('shinkansen');
+
+/* ---------- 06 etiquette ---------- */
+$('#etq').innerHTML=['jp','in'].map(c=>`<div class="rv ${c==='in'?'in-c':''}" data-c="${c}"><span class="flag ${c==='in'?'in':''}"><i></i>${c==='jp'?'Japan <small>日本</small>':'India <small lang="hi">भारत</small>'}</span><div class="cards">${ETQ.filter(e=>e.c===c).map(e=>`<button class="ec" data-e="${e.id}" aria-expanded="false"><span class="stamp ${c==='in'?'dv':''}" lang="${c==='jp'?'ja':'hi'}" aria-hidden="true">${e.k}</span><b>${e.n}</b><span class="more">${esc(e.d)}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')}</div></div>`).join('');
+function openEtq(id,force){const b=$(`[data-e="${id}"]`);const on=force||b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on)}
+$('#etq').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)openEtq(b.dataset.e)});
+let si=0;const sAns={};
+function drawScn(){const s=SCN[si],a=sAns[si];
+ $('#scn').innerHTML=`<div class="side"><p class="label">What would you do? · <span lang="ja">どうする？</span></p><h3 style="margin:12px 0">A small moment, a cultural choice</h3><p style="color:#CFC6B6;font-size:15px">Choose a response. There is often more than one polite option — the explanation tells you why.</p><p class="label" style="margin-top:26px">Scenario ${si+1} of ${SCN.length}</p></div>
+ <div class="main" data-c="${s.c}"><span class="flag ${s.c==='in'?'in':s.c==='both'?'both':''}"><i></i>${s.c==='jp'?'In Japan':s.c==='in'?'In India':'In either country'}</span><p class="q">${esc(s.q)}</p>
+ ${s.o.map((o,i)=>`<button class="opt ${a==null?'':i===s.a?'good':i===a?'meh':''}" data-so="${i}" ${a!=null?'aria-disabled="true"':''}><span class="l">${'ABC'[i]}</span><span>${esc(o)}</span></button>`).join('')}
+ ${a!=null?`<div class="fb" role="status"><span class="st2" lang="ja" aria-hidden="true">${a===s.a?'良':'考'}</span><div><b style="font:500 20px var(--serif)">${a===s.a?'A considerate choice.':'Worth reconsidering.'}</b><p style="margin:6px 0 0">${esc(s.x)}</p></div></div>`:''}
+ <div class="scnav"><button class="chip" id="sPrev" ${si===0?'disabled':''}>← Previous</button><button class="chip" id="sNext">${si===SCN.length-1?'Start over':'Next scenario →'}</button></div></div>`}
+$('#scn').addEventListener('click',e=>{const o=e.target.closest('[data-so]');if(o&&sAns[si]==null){sAns[si]=+o.dataset.so;drawScn();$('#scn .fb').focus?.();return}
+ if(e.target.id==='sNext'){if(si===SCN.length-1){si=0;for(const k in sAns)delete sAns[k]}else si++;drawScn()}
+ if(e.target.id==='sPrev'&&si>0){si--;drawScn()}});
+drawScn();
+
+/* ---------- 07 festivals ---------- */
+const gal=$('#gal');
+gal.innerHTML=FEST.map(f=>`<button class="fc" data-fe="${f.id}" data-c="${f.c}" aria-label="${esc(f.n)} — open details"><div class="art">${art(f.id,'c'+f.id)}</div><div class="mon"><b>${f.n}</b><span lang="${f.c==='jp'?'ja':'hi'}" class="${f.c==='in'?'dv':''}">${f.o}</span></div><p class="when">${f.w}</p></button>`).join('');
+$('#lgrid').innerHTML=LEIS.map(([e,j])=>`<div><b>${e}</b><small lang="ja">${j}</small></div>`).join('');
+const SEAS={winter:['#EEEAE3','#191816'],spring:['#F4E7E2','#1F1918'],summer:['#F4ECDF','#1C1A16'],autumn:['#F1E3D2','#1E1915'],lunar:['#EDEAE4','#17171A']};
+function seasonTick(){const r=gal.getBoundingClientRect();let best=null,bd=1e9;$$('.fc',gal).forEach(c=>{const d=Math.abs(c.getBoundingClientRect().left-r.left-20);if(d<bd){bd=d;best=c}});
+ if(!best)return;const f=FEST.find(x=>x.id===best.dataset.fe);const dark=document.documentElement.dataset.theme==='dark';$('#festivals').style.setProperty('--season',SEAS[f.s][dark?1:0]);$$('#seasons span').forEach(s=>s.classList.toggle('on',s.dataset.s===f.s))}
+let st;gal.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(seasonTick,60)},{passive:true});
+const step=d=>{const c=$('.fc',gal);gal.scrollBy({left:d*(c.offsetWidth+20),behavior:RM?'auto':'smooth'})};
+$('#gPrev').onclick=()=>step(-1);$('#gNext').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();step(e.key==='ArrowRight'?1:-1)}});
+gal.addEventListener('click',e=>{const b=e.target.closest('[data-fe]');if(b)openFest(b.dataset.fe)});
+function openFest(id){const f=FEST.find(x=>x.id===id),i=FEST.indexOf(f);
+ $('#fmBody').innerHTML=`<div class="fmod"><div class="art">${f.pic?`<div class="ph" style="position:absolute;inset:0">${img(f.pic,'Cherry blossoms and a pagoda beside water at sunset, with a torii gate')}</div>`:art(id,'m'+id)}</div><div><span class="flag ${f.c==='in'?'in':''}"><i></i>${f.c==='jp'?'Japan':'India'} · ${f.w.split(' · ')[0]}</span><h3 id="fmT">${f.n}</h3><p style="font:400 22px ${f.c==='jp'?'var(--jp)':'var(--dev)'};color:var(--red);margin:0 0 6px">${f.o} <span style="font:italic 400 18px var(--serif);color:var(--ink2)">${f.r}</span></p><p>${esc(f.d)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">${bmBtn('fe-'+id)}<button class="chip" data-fstep="${(i+FEST.length-1)%FEST.length}">← ${FEST[(i+FEST.length-1)%FEST.length].n}</button><button class="chip" data-fstep="${(i+1)%FEST.length}">${FEST[(i+1)%FEST.length].n} →</button></div><p class="cap" style="margin-top:18px">${f.pic?'Photograph from the presentation.':'Original illustration.'} Customs differ between regions and families.</p></div></div>`;
+ hydrateImgs($('#fmBody'));syncBm();openModal($('#fModal'))}
+$('#fmBody').addEventListener('click',e=>{const b=e.target.closest('[data-fstep]');if(b){const f=FEST[+b.dataset.fstep];openFest(f.id);const c=$(`[data-fe="${f.id}"]`,gal);gal.scrollTo({left:c.offsetLeft-gal.offsetLeft-20,behavior:'auto'})}});
+
+/* ---------- 08 modern ---------- */
+let mt='modern';
+function setMT(m,openId){mt=m;$$('[data-mt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.mt===m));const p=$('#mod');
+ const draw=()=>{p.innerHTML=['jp','in'].map(c=>`<div data-c="${c}"><span class="flag ${c==='in'?'in':''}"><i></i>${c==='jp'?'Japan <small>日本</small>':'India <small lang="hi">भारत</small>'}</span><div class="mcards">${MOD[m][c].map(x=>`<button class="mc" data-m="${x[0]}" aria-expanded="${openId===x[0]}"><span class="g ${c==='in'?'dv':''}" lang="${c==='jp'?'ja':'hi'}">${x[1]}</span><b>${x[2]}</b><span class="ar" aria-hidden="true">›</span><p class="d">${esc(x[3])}</p></button>`).join('')}</div></div>`).join('')+`<p class="note">Neither country has a single lifestyle: urban and rural experiences can be very different.</p>`;p.classList.remove('out')};
+ if(RM||!p.innerHTML){draw();return}p.classList.add('swap','out');setTimeout(draw,280)}
+$$('[data-mt]').forEach(b=>b.addEventListener('click',()=>setMT(b.dataset.mt)));
+$('#mod').addEventListener('click',e=>{const b=e.target.closest('.mc');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+function openMod(m,id){if(mt!==m)setMT(m,id);else{const b=$(`.mc[data-m="${id}"]`);b&&b.setAttribute('aria-expanded','true')}}
+$('#mod').classList.add('swap');setMT('modern');
+
+/* ---------- 09 dashboard ---------- */
+let cat='home';
+$('#dtabs').innerHTML=CATS.map(k=>`<button role="tab" data-cat="${k.id}" aria-selected="false" aria-controls="dpanel">${k.n}<small lang="ja">${k.jpk}</small></button>`).join('');
+function setCat(id,focus){cat=id;const k=CATS.find(x=>x.id===id);$$('[data-cat]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.cat===id);b.tabIndex=b.dataset.cat===id?0:-1});if(focus)$(`[data-cat="${id}"]`).focus();
+ const p=$('#dpanel');const draw=()=>{p.innerHTML=`<div class="dash3"><div class="dj" data-c="jp"><span class="flag"><i></i>Japan <small>日本</small></span><ul class="dash">${k.jp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="in-c" data-c="in"><span class="flag in"><i></i>India <small lang="hi">भारत</small></span><ul class="dash">${k.in.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="ds" data-c="both"><span class="k" lang="ja" aria-hidden="true">共通</span><div><p class="label" style="margin-bottom:6px">Shared ground · ${k.n}</p><p>${esc(k.s)}</p><div style="margin-top:12px">${bmBtn('c-'+id)}</div></div></div></div>`;syncBm();p.classList.remove('out')};
+ if(RM||!p.innerHTML){draw();return}p.classList.add('out');setTimeout(draw,260)}
+$('#dtabs').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)setCat(b.dataset.cat)});
+$('#dtabs').addEventListener('keydown',e=>{const i=CATS.findIndex(k=>k.id===cat);if(e.key==='ArrowRight'){setCat(CATS[(i+1)%CATS.length].id,1);e.preventDefault()}if(e.key==='ArrowLeft'){setCat(CATS[(i+CATS.length-1)%CATS.length].id,1);e.preventDefault()}});
+const tableHTML=`<thead><tr><th>Aspect</th><th>Japan</th><th>India</th><th>Shared</th></tr></thead><tbody>${CATS.map(k=>`<tr><td>${k.n}</td><td>${esc(k.sj)}</td><td>${esc(k.si)}</td><td>${esc(k.s)}</td></tr>`).join('')}</tbody>`;
+$('#ctable').innerHTML=tableHTML;setCat('home');
+$('#sumBody').innerHTML=`<table class="stack">${tableHTML}</table><p class="note" style="margin-top:22px">Both countries value education, family, good food and community—though people express these priorities in different ways.</p><p class="cap" style="margin-top:14px">Source: the provided "India and Japan — Lifestyle Comparison" presentation.</p>`;
+$$('.stack td').forEach(c=>{const t=c.closest('table');c.dataset.l=t.rows[0].cells[c.cellIndex].textContent});
+
+/* ---------- QUIZ ---------- */
+let qi=0,qs=0,qa=null;const qz=$('#qz');
+function drawQ(){if(qi>=QUIZ.length)return drawCert();const q=QUIZ[qi];const best=store.get('best',null);
+ qz.innerHTML=`<div class="qtop"><span>Question ${qi+1} / ${QUIZ.length}</span><span>Score ${qs}${best!=null?` · Best ${best}/10`:''}</span></div><div class="qbar" aria-hidden="true">${QUIZ.map((_,i)=>`<i class="${i<qi||(i===qi&&qa!=null)?'done':i===qi?'cur':''}"></i>`).join('')}</div>
+ <div class="qn"><span class="num">${String(qi+1).padStart(2,'0')}</span><h3 id="qT">${esc(q.q)}</h3></div>
+ <div class="qopts" role="group" aria-labelledby="qT">${q.o.map((o,i)=>`<button class="opt ${qa==null?'':i===q.a?'right':i===qa?'wrong':''}" data-qa="${i}" ${qa!=null?'disabled':''}><span class="l">${'ABCD'[i]}</span><span>${esc(o)}${qa!=null&&i===q.a?' <b style="color:var(--red)">— correct answer</b>':''}</span></button>`).join('')}</div>
+ ${qa!=null?`<div class="fb" role="status" tabindex="-1" id="qfb"><span class="st2" lang="ja" aria-hidden="true">${qa===q.a?'正解':'惜しい'}</span><div><b style="font:500 20px var(--serif)">${qa===q.a?'Correct — well judged.':'Not quite.'}</b><p style="margin:6px 0 0">${esc(q.x)}</p></div></div>`:''}
+ <div class="qfoot"><span class="cap">Choose one answer.</span>${qa!=null?`<button class="btn red" id="qNext">${qi===QUIZ.length-1?'See my certificate':'Next question'} <svg><use href="#i-arr"/></svg></button>`:''}</div>`}
+function drawCert(){const best=Math.max(qs,store.get('best',0));store.set('best',best);
+ const msg=qs>=9?'An excellent understanding of both cultures — and of how much they vary.':qs>=7?'A strong understanding. Revisit a chapter or two to round it out.':qs>=4?'A good start. The comparison dashboard is a quick way to review.':'Every culture takes time to understand. Explore the chapters and try again.';
+ qz.innerHTML=`<div class="cert"><div class="frame"><span class="vertc" lang="ja">修了証</span><p class="label">Certificate of completion · <span lang="ja">修了証</span></p><h3>Japan × India Cultural Quiz</h3><p class="score">${qs}<span style="font-size:.4em;color:var(--ink2)"> / 10</span></p><p style="font:italic 400 21px var(--serif);max-width:46ch;margin:0 auto 10px">${msg}</p><p class="cap">Best score in this browser: ${best} / 10</p><span class="hanko" lang="ja" aria-hidden="true">日印<br>修了</span></div>
+ <div class="cta" style="justify-content:center;margin-top:28px"><button class="btn red" id="qRestart">Restart quiz</button><a class="btn" href="#compare">Review the comparison</a></div></div>`}
+qz.addEventListener('click',e=>{const o=e.target.closest('[data-qa]');if(o&&qa==null){qa=+o.dataset.qa;if(qa===QUIZ[qi].a)qs++;drawQ();$('#qfb')?.focus({preventScroll:true});return}
+ if(e.target.closest('#qNext')){qi++;qa=null;drawQ();qz.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(()=>($('.opt',qz)||$('#qRestart'))?.focus({preventScroll:true}),400)}
+ if(e.target.closest('#qRestart')){qi=0;qs=0;qa=null;drawQ()}});
+drawQ();
+
+/* ---------- MODALS ---------- */
+let lastFocus=null;
+function openModal(m){if(!m.classList.contains('open'))lastFocus=document.activeElement;$$('.modal.open').forEach(x=>{if(x!==m)closeModal(x,1)});m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>{(m.querySelector('input')||m.querySelector('.x')).focus()},60)}
+function closeModal(m,keep){m.classList.remove('open');m.setAttribute('aria-hidden','true');if(m.id==='sumModal')document.body.classList.remove('printsum');if(!$('.modal.open'))document.body.style.overflow='';if(!keep&&lastFocus&&lastFocus.focus)lastFocus.focus()}
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal(m)}));
+document.addEventListener('keydown',e=>{const m=$('.modal.open');if(!m)return;if(e.key==='Escape'){closeModal(m);e.stopPropagation()}
+ if(e.key==='Tab'){const f=$$('button,input,a[href],[tabindex="0"]',m).filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===z){a.focus();e.preventDefault()}}},true);
+
+/* ---------- BOOKMARKS ---------- */
+function syncBm(){$$('[data-bm]').forEach(b=>{const on=marks.has(b.dataset.bm);b.setAttribute('aria-pressed',on);const t=T(b.dataset.bm);b.setAttribute('aria-label',(on?'Remove bookmark: ':'Bookmark: ')+(t?t.t:''));const tx=[...b.childNodes].find(n=>n.nodeType===3);if(tx)tx.textContent=on?'Saved':'Save'});$('#bmCount').textContent=marks.size||''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;e.stopPropagation();const id=b.dataset.bm;if(marks.has(id)){marks.delete(id);toast('Bookmark removed')}else{marks.add(id);toast('Saved to bookmarks')}store.set('marks',[...marks]);syncBm();if($('#bModal').classList.contains('open'))drawMarks()});
+function drawMarks(){const l=$('#bRes');const arr=[...marks].map(T).filter(Boolean);
+ l.innerHTML=arr.length?arr.map(t=>`<li><button class="go" data-go="${t.id}"><b>${esc(t.t)}</b><small>${esc(secName(t.sec))}</small></button><button class="ib" data-unmark="${t.id}" aria-label="Remove ${esc(t.t)}"><svg><use href="#i-x"/></svg></button></li>`).join(''):`<li class="empty">Nothing saved yet. Look for the <b>Save</b> buttons beside chapters, dishes, stations and festivals.</li>`}
+$('#bRes').addEventListener('click',e=>{const u=e.target.closest('[data-unmark]');if(u){marks.delete(u.dataset.unmark);store.set('marks',[...marks]);syncBm();drawMarks();return}const g=e.target.closest('[data-go]');if(g)goTopic(g.dataset.go)});
+$('#bMarks').onclick=()=>{drawMarks();openModal($('#bModal'))};
+const secName=id=>{const s=document.getElementById(id);return s?s.dataset.title:''};
+function goTopic(id){const t=T(id);$$('.modal.open').forEach(m=>closeModal(m,1));document.body.style.overflow='';const s=document.getElementById(t.sec);s.scrollIntoView({behavior:RM?'auto':'smooth'});
+ setTimeout(()=>{t.act&&t.act();const el=$(`[data-bm="${id}"]`)?.closest('.hsp,.fpanel,.ec,.mc,.dash3,.svd,.tpanel>div,.mside,.sh')||s.querySelector('.sh');if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+  if(t.id.startsWith('e-')){const c=$(`[data-e="${t.id.slice(2)}"]`);c.setAttribute('aria-expanded','true');c.classList.add('flash');c.focus({preventScroll:true})}},RM?50:650)}
+
+/* ---------- SEARCH ---------- */
+const sIn=$('#sIn'),sRes=$('#sRes');
+$('#sQuick').innerHTML=['tea','rail','shoes','Diwali','rice','bowing','festival','digital'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('');
+$('#sQuick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){sIn.value=b.dataset.q;runSearch();sIn.focus()}});
+const hl=(s,ws)=>{let h=esc(s);ws.forEach(w=>{if(w.length>1)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
+function runSearch(){const q=sIn.value.trim().toLowerCase();const ws=q.split(/\s+/).filter(Boolean);
+ if(!ws.length){sRes.innerHTML=`<li class="empty">Search ${TOP.length} topics across both countries.</li>`;return}
+ const res=ws.map(w=>new RegExp('(^|[^a-z])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'));const r=TOP.map(t=>{const hay=(t.t+' '+t.txt+' '+t.jp+' '+secName(t.sec)).toLowerCase();let sc=0;for(const [k,w] of ws.entries()){if(!res[k].test(hay))return null;sc+=t.t.toLowerCase().includes(w)?3:1}return{t,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,24);
+ sRes.innerHTML=r.length?r.map(({t})=>{const i=t.txt.toLowerCase().indexOf(ws[0]);const sn=t.txt.slice(Math.max(0,i-40),i+80);return `<li><button class="go" data-go="${t.id}"><b>${hl(t.t,ws)}</b><small>${esc(secName(t.sec))} · ${t.c==='jp'?'Japan':t.c==='in'?'India':'Both'} — ${hl((i>40?'…':'')+sn+'…',ws)}</small></button></li>`}).join(''):`<li class="empty">No topics match “${esc(sIn.value)}”. Try a broader word like “food” or “greeting”.</li>`}
+sIn.addEventListener('input',runSearch);
+sIn.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('[data-go]',sRes);if(f)goTopic(f.dataset.go)}if(e.key==='ArrowDown'){const f=$('[data-go]',sRes);if(f){f.focus();e.preventDefault()}}});
+sRes.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goTopic(g.dataset.go)});
+$('#bSearch').onclick=()=>{runSearch();openModal($('#sModal'))};
+
+/* ---------- SUMMARY / PRINT ---------- */
+$('#bSummary').onclick=()=>{document.body.classList.add('printsum');openModal($('#sumModal'))};
+$('#bPrint').onclick=()=>{try{window.print()}catch(e){}$('#printHint').classList.add('flash')};
+$('#bCopy').onclick=async()=>{const txt='Japan × India — cultural comparison summary\n\n'+CATS.map(k=>`${k.n}\n  Japan: ${k.sj}\n  India: ${k.si}\n  Shared: ${k.s}`).join('\n\n')+'\n\nBroad tendencies only — individual experiences will always differ.';
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked here — select the table and copy instead')}};
+
+/* ---------- THEME ---------- */
+const root=document.documentElement;
+function setTheme(t,save){root.dataset.theme=t;$('#bTheme').innerHTML=`<svg><use href="#i-${t==='dark'?'sun':'moon'}"/></svg>`;$('#bTheme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');if(save)store.set('theme',t);seasonTick()}
+setTheme(store.get('theme',null)||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#bTheme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',1);
+
+/* ---------- FILTER ---------- */
+function setF(f,quiet){document.body.dataset.f=f;$$('button[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));store.set('filter',f);
+ if(!quiet)toast(f==='all'?'Showing both countries':f==='both'?'Highlighting what both share':`Highlighting ${f==='jp'?'Japan':'India'} — the rest is dimmed`);
+ if(f!=='all')foodFilter(f);else foodFilter('all')}
+$$('button[data-f]').forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+setF(store.get('filter','all'),1);
+
+/* ---------- TOAST ---------- */
+let tt;function toast(m,btns){$('#toastT').textContent=m;$('#toastB').innerHTML='';(btns||[]).forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{f();$('#toast').classList.remove('on')};$('#toastB').appendChild(b)});$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),btns?9000:2400)}
+
+/* ---------- NAV, MENU ---------- */
+const links=$$('#links a'),ind=$('#ind');
+function moveInd(a){if(!a||!a.offsetParent){ind.style.width='0';return}ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'}
+const secs=$$('main > section');
+let curSec=secs[0];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){curSec=e.target;const g=e.target.dataset.g;links.forEach(a=>a.classList.toggle('on',a.dataset.g===g));moveInd(links.find(a=>a.dataset.g===g));updHud();if(PHONE)phoneSec(e.target)}})},{rootMargin:'-45% 0px -54% 0px'});
+secs.forEach(s=>io.observe(s));
+addEventListener('resize',()=>moveInd($('#links a.on')));
+const shoji=$('#shoji');
+function menu(open){shoji.classList.toggle('open',open);shoji.setAttribute('aria-hidden',!open);$('#bMenu').setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open)setTimeout(()=>$('#mClose').focus(),300);else $('#bMenu').focus({preventScroll:true})}
+$('#bMenu').onclick=()=>menu(true);$('#mClose').onclick=()=>menu(false);
+$$('.shoji .in a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+$('#mPresent').onclick=()=>{menu(false);present(true)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shoji.classList.contains('open'))menu(false)});
+
+/* ---------- PRESENTATION ---------- */
+function idx(){const y=scrollY+innerHeight*.35;let i=0;secs.forEach((s,k)=>{if(s.offsetTop<=y)i=k});return i}
+function go(d){const i=Math.max(0,Math.min(secs.length-1,idx()+d));secs[i].scrollIntoView({behavior:RM?'auto':'smooth'})}
+function updHud(){const i=secs.indexOf(curSec);$('#hLbl').textContent=`${String(i+1).padStart(2,'0')} / ${secs.length} · ${curSec.dataset.title}`}
+function present(on){document.body.classList.toggle('present',on);$('#bPresent').setAttribute('aria-label',on?'Exit presentation mode':'Start presentation mode');
+ if(on){toast('Presentation mode — use ← → or Page Up/Down. Esc to exit.');try{root.requestFullscreen&&root.requestFullscreen().catch(()=>{})}catch(e){}updHud()}
+ else{try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}}
+$('#bPresent').onclick=()=>present(!document.body.classList.contains('present'));
+$('#hPrev').onclick=()=>go(-1);$('#hNext').onclick=()=>go(1);$('#hExit').onclick=()=>present(false);
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||$('.modal.open'))return;
+ if(e.key==='/'){e.preventDefault();$('#bSearch').click();return}
+ if((e.key==='p'||e.key==='P')&&!e.metaKey&&!e.ctrlKey){present(!document.body.classList.contains('present'));return}
+ if(!document.body.classList.contains('present'))return;
+ if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+ else if(e.key==='Escape')present(false)});
+
+/* ---------- SCROLL: progress, parallax, top ---------- */
+const prog=$('#prog'),nav=$('#nav'),topB=$('#top'),pxs=$$('.hero .px'),hero=$('#home');
+let ticking=false,saveT=0;
+function onScroll(){ticking=false;const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;prog.style.transform=`scaleX(${p})`;nav.classList.toggle('scrolled',scrollY>20);topB.classList.toggle('on',scrollY>innerHeight);
+ if(!RM&&scrollY<hero.offsetHeight)pxs.forEach(g=>g.style.transform=`translateY(${scrollY*(+g.dataset.d)}px)`);
+ const now=Date.now();if(now-saveT>800){saveT=now;store.set('read',{y:Math.round(scrollY),p:Math.round(p*100),s:curSec.id})}}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+topB.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+
+/* ---------- REVEAL ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.rvi').forEach(el=>ro.observe(el));
+
+/* ---------- PETALS ---------- */
+if(!RM){const pw=$('#petals');let h='';for(let i=0;i<14;i++){const s=7+Math.random()*8;h+=`<span class="petal" style="left:${20+Math.random()*85}%;width:${s}px;height:${s*.75}px;animation-duration:${11+Math.random()*10}s;animation-delay:${-Math.random()*18}s;opacity:${.5+Math.random()*.4}"></span>`}pw.innerHTML=h}
+
+
+/* ---------- PHONE EDITION ---------- */
+function sheetFrom(src,label){const m=$('#pModal');$('#pBody').innerHTML=src.innerHTML;$('#pBody').setAttribute('aria-label',label||'Details');hydrateImgs($('#pBody'));syncBm();openModal(m)}
+function phoneSec(sec){const tg={home:'home',life:'life',work:'life',food:'food',culture:'culture',compare:'compare',quiz:'quiz'}[sec.dataset.g];$$('.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tg===tg));
+ const n=secs.indexOf(sec);$('.nav .brand small').textContent=n===0?'日本 × インド':`${String(n).padStart(2,'0')} · ${sec.dataset.title}`}
+if(PHONE){
+ $('#bMore').onclick=()=>openModal($('#mModal'));
+ $('#mTheme').onclick=()=>{setTheme(root.dataset.theme==='dark'?'light':'dark',1);$('#mTheme').textContent=root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode'};
+ $('#mTheme').textContent=root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode';
+ $('#mPres').onclick=()=>{closeModal($('#mModal'));present(true)};
+ $('#mSum').onclick=()=>{closeModal($('#mModal'),1);$('#bSummary').click()};
+ // swipe indicators for paired panels
+ [['#magp','Swipe · Japan → India → shared'],['#etq','Swipe · Japan → India'],['#mod','Swipe · Japan → India']].forEach(([sel,txt])=>{const c=$(sel);const w=document.createElement('div');w.className='swipe';w.setAttribute('aria-hidden','true');w.innerHTML=`<span>${txt}</span><span class="dots"></span>`;c.after(w);
+  const upd=()=>{const kids=[...c.children].filter(k=>k.offsetWidth&&getComputedStyle(k).display!=='none');const d=$('.dots',w);if(d.children.length!==kids.length)d.innerHTML=kids.map(()=>'<i></i>').join('');const i=Math.round(c.scrollLeft/Math.max(1,(kids[0]?.offsetWidth||1)+14));[...d.children].forEach((x,k)=>x.classList.toggle('on',k===Math.min(i,kids.length-1)))};
+  c.addEventListener('scroll',upd,{passive:true});new MutationObserver(()=>{c.scrollLeft=0;upd()}).observe(c,{childList:true});setTimeout(upd,200)});
+ // swipe down to close sheets
+ $$('.modal .box').forEach(box=>{let y0=null,dy=0;box.addEventListener('touchstart',e=>{if(box.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;box.classList.add('drag')},{passive:true});
+  box.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);box.style.transform=`translateY(${dy}px)`},{passive:true});
+  box.addEventListener('touchend',()=>{if(y0==null)return;box.classList.remove('drag');box.style.transform='';if(dy>90)closeModal(box.closest('.modal'));y0=null})});
+ phoneSec(secs[0]);
+}
+
+/* ---------- INIT ---------- */
+hydrateImgs();syncBm();booted=true;
+requestAnimationFrame(()=>{document.body.classList.add('loaded');moveInd($('#links a.on')||links[0]);seasonTick();onScroll()});
+const rd=store.get('read',null);
+if(rd&&rd.y>600&&rd.p<97&&!location.hash){const s=document.getElementById(rd.s);toast(`Continue where you left off — ${s?s.dataset.title:'your last chapter'} (${rd.p}%)?`,[['Resume',()=>scrollTo({top:rd.y,behavior:RM?'auto':'smooth'})],['Dismiss',()=>{}]])}
+}
+
+</script>
+</body>
+</html>

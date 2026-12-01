@@ -1,0 +1,21 @@
+<nav class="tabbar" aria-label="Chapters">
+  <a href="#home" data-tg="home" class="on"><span lang="ja" aria-hidden="true">始</span>Home</a>
+  <a href="#everyday" data-tg="life"><span lang="ja" aria-hidden="true">暮</span>Life</a>
+  <a href="#food" data-tg="food"><span lang="ja" aria-hidden="true">食</span>Food</a>
+  <a href="#transport" data-tg="culture"><span lang="ja" aria-hidden="true">文</span>Culture</a>
+  <a href="#compare" data-tg="compare"><span lang="ja" aria-hidden="true">比</span>Compare</a>
+  <a href="#quiz" data-tg="quiz"><span lang="ja" aria-hidden="true">問</span>Quiz</a>
+</nav>
+<div class="modal" id="mModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box mset" role="dialog" aria-modal="true" aria-label="View options"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <p class="label">View · <span lang="ja">表示</span></p>
+  <h4>Highlight content</h4>
+  <div class="chips"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="jp" aria-pressed="false">Japan 日本</button><button class="chip" data-f="in" aria-pressed="false">India भारत</button><button class="chip" data-f="both" aria-pressed="false">Both 共通</button></div>
+  <h4>Chapters</h4>
+  <div class="chips"><a class="chip" href="#home-life" data-close style="display:inline-flex;align-items:center;text-decoration:none">Home life</a><a class="chip" href="#work" data-close style="display:inline-flex;align-items:center;text-decoration:none">Study &amp; work</a><a class="chip" href="#etiquette" data-close style="display:inline-flex;align-items:center;text-decoration:none">Etiquette</a><a class="chip" href="#festivals" data-close style="display:inline-flex;align-items:center;text-decoration:none">Festivals</a><a class="chip" href="#modern" data-close style="display:inline-flex;align-items:center;text-decoration:none">Modern life</a></div>
+  <h4>Settings</h4>
+  <button class="btn" id="mTheme">Switch to dark mode</button>
+  <button class="btn" id="mPres">Chapter-by-chapter mode</button>
+  <button class="btn" id="mSum">Comparison summary</button>
+  <a class="btn red" href="{{OTHER}}">Open the desktop edition</a>
+</div></div>
+<div class="modal" id="pModal" aria-hidden="true"><div class="scrim" data-close></div><div class="box" role="dialog" aria-modal="true"><button class="ib x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button><div class="sheetpanel" id="pBody"></div></div></div>
